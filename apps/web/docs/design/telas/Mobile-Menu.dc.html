@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Header mobile menu aberto</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;family=Outfit:wght@500;600&amp;display=swap">
+<style>
+body{margin:0}
+[data-theme="light"]{--background:#faf8f4;--foreground:#1c1f1d;--card:#ffffff;--primary:#2e6b5a;--primary-foreground:#ffffff;--primary-hover:#33846c;--muted-foreground:#616665;--accent:#e6ede9;--highlight:#df6f46;--highlight-foreground:#1c1f1d;--highlight-hover:#f28057;--border:#e3ddd1;--input:#958e80;--ring:#2e6b5a}
+[data-theme="dark"]{--background:#141715;--foreground:#edeae3;--card:#1c201e;--primary:#4fa88b;--primary-foreground:#0e1211;--primary-hover:#66bca0;--muted-foreground:#919a95;--accent:#2a302c;--highlight:#d08256;--highlight-foreground:#1c1f1d;--highlight-hover:#e39367;--border:#2f3532;--input:#656d68;--ring:#4fa88b}
+.po{box-sizing:border-box;font-family:'Instrument Sans',system-ui,sans-serif;color:var(--foreground)}
+.po *{box-sizing:border-box}
+.po a,.po button,.po input{font-family:inherit}
+.po a:focus-visible,.po button:focus-visible,.po input:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
+.po-ibtn{position:relative;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:0;border-radius:12px;background:transparent;color:var(--foreground);cursor:pointer;text-decoration:none;transition:background 120ms}
+.po-ibtn:hover{background:var(--accent)}
+.po-badge{position:absolute;top:2px;right:0;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:var(--highlight);color:var(--highlight-foreground);font-size:12px;line-height:20px;font-weight:600;text-align:center}
+.po-search{position:relative;display:block;flex:1;min-width:0;margin:0}
+.po-search input{width:100%;height:44px;padding:0 14px 0 44px;border:1px solid var(--input);border-radius:12px;background:var(--card);color:var(--foreground);font-size:16px;line-height:24px}
+.po-search input::placeholder{color:var(--muted-foreground);opacity:1}
+.po-search svg{position:absolute;left:14px;top:12px;color:var(--muted-foreground);pointer-events:none}
+.po-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.po-row{display:flex;align-items:center;justify-content:space-between;gap:12px;height:52px;padding:0 12px;border-radius:12px;color:var(--foreground);text-decoration:none;font-family:'Outfit',system-ui,sans-serif;font-size:20px;line-height:28px;font-weight:600;transition:background 120ms}
+.po-row:hover{background:var(--accent)}
+.po-promo{display:inline-flex;align-items:center;height:32px;padding:0 14px;border-radius:999px;background:var(--highlight);color:var(--highlight-foreground)}
+.po-row:hover .po-promo{background:var(--highlight-hover)}
+.po-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:44px;padding:0 16px;border-radius:12px;border:1px solid transparent;font-size:14px;line-height:20px;font-weight:500;text-decoration:none;cursor:pointer;transition:background 120ms}
+.po-btn-primary{background:var(--primary);color:var(--primary-foreground)}
+.po-btn-primary:hover{background:var(--primary-hover)}
+.po-btn-outline{background:transparent;color:var(--foreground);border-color:var(--input)}
+.po-btn-outline:hover{background:var(--accent)}
+</style>
+</helmet>
+<div class="po" data-theme="{{theme}}" style="width: 390px; height: 600px; background: var(--background); border-bottom: 1px solid var(--border); display: flex; flex-direction: column;">
+  <header style="display: flex; flex-direction: column;">
+    <div style="height: 64px; display: flex; align-items: center; gap: 4px; padding: 0 8px;">
+      <button class="po-ibtn" type="button" aria-label="Fechar menu" aria-expanded="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <a href="#" aria-label="Pet Oasis — página inicial" style="display: inline-flex; align-items: center; margin-left: 4px; border-radius: 8px; color: var(--foreground); text-decoration: none;">
+        <sc-if value="{{isLight}}" hint-placeholder-val="{{true}}">
+          <img src="/_blob/bb56abdbc0f3232af6c7845a562517da" alt="Pet Oasis" style="display: block; height: 40px; width: auto;">
+        </sc-if>
+        <sc-if value="{{isDark}}" hint-placeholder-val="{{false}}">
+          <span style="display: inline-flex; align-items: center; gap: 10px;">
+            <img src="/_blob/f164b86734aa086b8a31cf297a4588ed" alt="" style="display: block; height: 36px; width: auto;">
+            <span style="font-family: 'Outfit', system-ui, sans-serif; font-weight: 600; font-size: 22px; line-height: 28px;">Pet Oasis</span>
+          </span>
+        </sc-if>
+      </a>
+      <div style="flex-grow: 1;"></div>
+      <a class="po-ibtn" href="#" aria-label="Minha conta">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+      </a>
+      <a class="po-ibtn" href="#" aria-label="Carrinho, 2 itens">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11h10.2L20 8H6.2"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/></svg>
+        <span class="po-badge" aria-hidden="true">2</span>
+      </a>
+    </div>
+    <div style="padding: 0 16px 12px;">
+      <form class="po-search" role="search" onsubmit="return false">
+        <label class="po-sr" for="q-phone-menu">Buscar no Pet Oasis</label>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input id="q-phone-menu" type="search" placeholder="Buscar produtos">
+      </form>
+    </div>
+  </header>
+  <nav aria-label="Principal" style="padding: 8px 16px 24px; display: flex; flex-direction: column;">
+    <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column;">
+      <li>
+        <a class="po-row" href="#"><span>Produtos</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--muted-foreground)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+        </a>
+      </li>
+      <li>
+        <a class="po-row" href="#"><span>Cães</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--muted-foreground)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+        </a>
+      </li>
+      <li>
+        <a class="po-row" href="#"><span>Gatos</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--muted-foreground)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+        </a>
+      </li>
+      <li>
+        <a class="po-row" href="#"><span class="po-promo">Promoções</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--muted-foreground)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+        </a>
+      </li>
+    </ul>
+    <div style="height: 1px; background: var(--border); margin: 8px 12px;"></div>
+    <a class="po-row" href="#" style="justify-content: flex-start;">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>
+      <span>Favoritos</span>
+    </a>
+    <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 16px;">
+      <a class="po-btn po-btn-primary" href="#">Entrar</a>
+      <a class="po-btn po-btn-outline" href="#">Criar conta</a>
+    </div>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":390,"height":600}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const t = this.props.theme === 'dark' ? 'dark' : 'light';
+    return { theme: t, isLight: t === 'light', isDark: t === 'dark' };
+  }
+}
+</script>
+</body>
+</html>

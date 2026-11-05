@@ -227,6 +227,11 @@ O seletor é um grupo de três botões
 estados: "o do sistema" é uma escolha de primeira classe e não teria como ser expressa num
 botão que só alterna.
 
+### Protótipos das telas
+
+As telas da vitrine desenhadas sobre estes tokens, com a correspondência de cada peça para os
+componentes daqui, estão em [`design/README.md`](design/README.md).
+
 ### Amostra
 
 [`/design`](../src/app/design/page.tsx) mostra paleta, tipografia, algarismos tabulares e

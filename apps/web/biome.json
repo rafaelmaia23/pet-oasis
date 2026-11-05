@@ -2,7 +2,7 @@
   "root": false,
   "extends": ["@pet-oasis/biome-config/biome"],
   "files": {
-    "includes": ["**", "!.next"]
+    "includes": ["**", "!.next", "!docs/design/telas"]
   },
   "css": {
     "parser": {

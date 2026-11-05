@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Lista · mobile</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;family=Outfit:wght@500;600&amp;display=swap">
+<style>
+body{margin:0}
+[data-theme="light"]{--background:#faf8f4;--foreground:#1c1f1d;--card:#ffffff;--primary:#2e6b5a;--primary-foreground:#ffffff;--primary-hover:#33846c;--secondary:#ede8df;--muted-foreground:#616665;--accent:#e6ede9;--highlight:#df6f46;--highlight-foreground:#1c1f1d;--highlight-hover:#f28057;--border:#e3ddd1;--input:#958e80;--ring:#2e6b5a}
+[data-theme="dark"]{--background:#141715;--foreground:#edeae3;--card:#1c201e;--primary:#4fa88b;--primary-foreground:#0e1211;--primary-hover:#66bca0;--secondary:#262b28;--muted-foreground:#919a95;--accent:#2a302c;--highlight:#d08256;--highlight-foreground:#1c1f1d;--highlight-hover:#e39367;--border:#2f3532;--input:#656d68;--ring:#4fa88b}
+.po{box-sizing:border-box;font-family:'Instrument Sans',system-ui,sans-serif;color:var(--foreground)}
+.po *{box-sizing:border-box}
+.po a,.po button,.po input{font-family:inherit}
+.po a:focus-visible,.po button:focus-visible,.po input:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
+.po-eyebrow{display:inline-flex;align-self:flex-start;align-items:center;height:28px;padding:0 12px;border-radius:999px;background:color-mix(in srgb,currentColor 16%,transparent);font-size:14px;line-height:20px;font-weight:500}
+.po-ph{display:flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;background:color-mix(in srgb,currentColor 14%,transparent);font-size:14px;line-height:20px}
+.po-cta{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 18px;border-radius:12px;font-size:14px;line-height:20px;font-weight:500;text-decoration:none;transition:background 120ms}
+.po-cta-hl{background:var(--highlight);color:var(--highlight-foreground)}
+.po-cta-hl:hover{background:var(--highlight-hover)}
+.po-cta-pri{background:var(--primary);color:var(--primary-foreground)}
+.po-cta-pri:hover{background:var(--primary-hover)}
+.po-cta-ink{background:var(--foreground);color:var(--background)}
+.po-cta-ink:hover{background:var(--primary);color:var(--primary-foreground)}
+.po-dot{display:inline-flex;align-items:center;justify-content:center;height:44px;min-width:20px;padding:0 6px;border:0;background:transparent;color:inherit;cursor:pointer}
+.po-scroll{scrollbar-width:none}
+.po-scroll::-webkit-scrollbar{display:none}
+.po-card{background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.po-disc{position:absolute;top:12px;left:12px;display:inline-flex;align-items:center;height:28px;padding:0 10px;border-radius:999px;background:var(--highlight);color:var(--highlight-foreground);font-size:14px;line-height:20px;font-weight:600}
+.po-fav{position:absolute;top:8px;right:8px;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:0;border-radius:999px;background:var(--card);color:var(--foreground);cursor:pointer;transition:background 120ms}
+.po-fav:hover{background:var(--accent)}
+.po-add{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;height:44px;margin-top:16px;border:0;border-radius:12px;background:var(--primary);color:var(--primary-foreground);font-size:14px;line-height:20px;font-weight:500;cursor:pointer;transition:background 120ms}
+.po-add:hover{background:var(--primary-hover)}
+.po-textlink{display:inline-flex;align-items:center;height:44px;color:var(--primary);font-size:16px;line-height:24px;font-weight:500;text-decoration:none}
+.po-textlink:hover{text-decoration:underline}
+.po-cat{display:flex;flex-direction:column;justify-content:space-between;padding:16px;border:1px solid transparent;border-radius:12px;color:var(--foreground);text-decoration:none;transition:border-color 120ms}
+.po-cat:hover{border-color:var(--primary)}
+.po-cat-ic{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:999px;background:var(--card);color:var(--primary)}
+.po-cat-name{font-family:'Outfit',system-ui,sans-serif;font-weight:600;font-size:18px;line-height:24px}
+.po-cat-go{display:inline-flex;align-items:center;gap:4px;font-size:14px;line-height:20px;font-weight:500}
+.po-bg-a{background:var(--accent)}
+.po-bg-s{background:var(--secondary)}
+.po-bg-c{background:color-mix(in srgb,var(--highlight) 24%,var(--background))}
+.po-chip{display:inline-flex;align-items:center;height:44px;padding:0 18px;border:1px solid var(--input);border-radius:999px;background:transparent;color:var(--foreground);font-size:14px;line-height:20px;font-weight:500;cursor:pointer;transition:background 120ms}
+.po-chip:hover{background:var(--accent)}
+.po-chip-on{background:var(--primary);border-color:var(--primary);color:var(--primary-foreground)}
+.po-chip-on:hover{background:var(--primary-hover)}
+.po-pet-cta{display:flex;align-items:center;justify-content:center;height:44px;margin-top:16px;border:1px solid var(--input);border-radius:12px;color:var(--foreground);font-size:14px;line-height:20px;font-weight:500;text-decoration:none;transition:background 120ms}
+.po-pet-cta:hover{background:var(--accent)}
+.po-flink{display:flex;align-items:center;min-height:44px;color:var(--foreground);font-size:14px;line-height:20px;text-decoration:none}
+.po-flink:hover{text-decoration:underline}
+.po-soc{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid var(--input);border-radius:999px;color:var(--foreground);text-decoration:none;transition:background 120ms}
+.po-soc:hover{background:var(--accent)}
+.po-ibtn{position:relative;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:0;border-radius:12px;background:transparent;color:var(--foreground);cursor:pointer;text-decoration:none;transition:background 120ms}
+.po-ibtn:hover{background:var(--accent)}
+.po-badge{position:absolute;top:2px;right:0;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:var(--highlight);color:var(--highlight-foreground);font-size:12px;line-height:20px;font-weight:600;text-align:center}
+.po-search{position:relative;display:block;flex:1;min-width:0;margin:0}
+.po-search input{width:100%;height:44px;padding:0 14px 0 44px;border:1px solid var(--input);border-radius:12px;background:var(--card);color:var(--foreground);font-size:16px;line-height:24px}
+.po-search input::placeholder{color:var(--muted-foreground);opacity:1}
+.po-search svg{position:absolute;left:14px;top:12px;color:var(--muted-foreground);pointer-events:none}
+.po-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
+</helmet>
+
+<div class="po" data-theme="{{theme}}" style="width: 390px; height: 2450px; position: relative; background: var(--background); overflow: hidden;">
+  <header style="height: 121px; border-bottom: 1px solid var(--border); display: flex; flex-direction: column;">
+    <div style="height: 64px; display: flex; align-items: center; gap: 4px; padding: 0 8px;">
+      <button class="po-ibtn" type="button" aria-label="Abrir menu" aria-expanded="false">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <a href="#" aria-label="Pet Oasis — página inicial" style="display: inline-flex; align-items: center; margin-left: 4px; border-radius: 8px; color: var(--foreground); text-decoration: none;">
+        <sc-if value="{{isLight}}" hint-placeholder-val="{{true}}"><img src="/_blob/bb56abdbc0f3232af6c7845a562517da" alt="Pet Oasis" style="display: block; height: 40px; width: auto;"></sc-if>
+        <sc-if value="{{isDark}}" hint-placeholder-val="{{false}}"><span style="display: inline-flex; align-items: center; gap: 10px;"><img src="/_blob/f164b86734aa086b8a31cf297a4588ed" alt="" style="display: block; height: 36px; width: auto;"><span style="font-family: 'Outfit', system-ui, sans-serif; font-weight: 600; font-size: 22px; line-height: 28px;">Pet Oasis</span></span></sc-if>
+      </a>
+      <div style="flex-grow: 1;"></div>
+      <a class="po-ibtn" href="#" aria-label="Minha conta">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+      </a>
+      <a class="po-ibtn" href="#" aria-label="Carrinho, 2 itens">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11h10.2L20 8H6.2"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/></svg>
+        <span class="po-badge" aria-hidden="true">2</span>
+      </a>
+    </div>
+    <div style="padding: 0 16px 12px;">
+      <form class="po-search" role="search" onsubmit="return false">
+        <label class="po-sr" for="ql-phone">Buscar no Pet Oasis</label>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input id="ql-phone" type="search" placeholder="Buscar produtos">
+      </form>
+    </div>
+  </header>
+  <main style="padding: 0 16px;">
+    <nav aria-label="Você está aqui" style="margin-top: 8px;">
+      <ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 4px; font-size: 14px; line-height: 20px;"><sc-for list="[[crumbs]]" as="k" hint-placeholder-count="3"><li style="display: flex; align-items: center; gap: 4px;"><sc-if value="[[k.hasSep]]" hint-placeholder-val="[[true]]"><span aria-hidden="true" style="display: flex; color: var(--muted-foreground);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></sc-if><sc-if value="[[k.isLink]]" hint-placeholder-val="[[true]]"><a class="po-flink" href="#" style="color: var(--primary);">[[k.label]]</a></sc-if><sc-if value="[[k.isLast]]" hint-placeholder-val="[[false]]"><span aria-current="page" style="color: var(--muted-foreground);">[[k.label]]</span></sc-if></li></sc-for></ol>
+    </nav>
+    <div class="po-bg-a" style="margin-top: 8px; padding: 16px; border-radius: 16px; display: flex; align-items: center; gap: 16px;">
+      <span style="flex-shrink: 0; width: 56px; height: 56px; border-radius: 16px; background: var(--card); color: var(--primary); display: inline-flex; align-items: center; justify-content: center;"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11h18a9 9 0 0 1-18 0z"/><path d="M8 7c.5-1 .5-2 0-3M12 7c.5-1 .5-2 0-3M16 7c.5-1 .5-2 0-3"/></svg></span>
+      <div><p style="margin: 0; font-size: 14px; line-height: 20px; color: var(--muted-foreground);">{{kicker}}</p>
+      <h1 style="margin: 0; font-family: 'Outfit', system-ui, sans-serif; font-weight: 600; font-size: 24px; line-height: 32px;">{{title}}</h1>
+      <p style="margin: 4px 0 0; font-size: 16px; line-height: 24px; color: var(--muted-foreground);">{{sub}}</p></div>
+    </div><div role="group" aria-label="Tipo de lista (controle do protótipo)" style="margin-top: 12px; padding: 12px; border: 1px dashed var(--input); border-radius: 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px;">
+      <span style="font-size: 14px; line-height: 20px; color: var(--muted-foreground);">Filtrar por:</span>
+      <sc-for list="{{modeChips}}" as="c" hint-placeholder-count="3"><button class="{{c.cls}}" type="button" aria-pressed="{{c.pressed}}" onClick="{{c.pick}}">{{c.label}}</button></sc-for>
+    </div><sc-if value="{{hasFacets}}" hint-placeholder-val="{{true}}"><div style="margin-top: 20px;"><h2 style="margin: 0 0 8px; font-size: 14px; line-height: 20px; font-weight: 600; color: var(--muted-foreground);">{{facetTitle}}</h2><div role="group" aria-label="Subcategoria" style="margin-left: -16px; margin-right: -16px; padding: 0 16px; display: flex; gap: 8px; overflow-x: auto;"><sc-for list="{{facetChips}}" as="c" hint-placeholder-count="5"><button class="{{c.cls}}" type="button" aria-pressed="{{c.pressed}}" onClick="{{c.pick}}" style="flex-shrink: 0;">{{c.label}}</button></sc-for></div></div></sc-if>
+      <div style="margin-top: 20px; display: flex; flex-direction: column; gap: 8px;"><div role="group" aria-label="Filtros" style="margin-left: -16px; margin-right: -16px; padding: 0 16px; display: flex; gap: 8px; overflow-x: auto;"><sc-for list="{{speciesChips}}" as="c" hint-placeholder-count="5"><button class="{{c.cls}}" type="button" aria-pressed="{{c.pressed}}" onClick="{{c.pick}}" style="flex-shrink: 0;">{{c.label}}</button></sc-for></div><div role="group" aria-label="Ordenar por" style="margin-left: -16px; margin-right: -16px; padding: 0 16px; display: flex; gap: 8px; overflow-x: auto;"><sc-for list="{{sortChips}}" as="c" hint-placeholder-count="5"><button class="{{c.cls}}" type="button" aria-pressed="{{c.pressed}}" onClick="{{c.pick}}" style="flex-shrink: 0;">{{c.label}}</button></sc-for></div></div>
+      <p style="margin: 16px 0 0; font-size: 14px; line-height: 20px; color: var(--muted-foreground);">{{total}} produtos</p>
+      <div style="margin-top: 12px;"><ul style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px;">
+        <sc-for list="{{products}}" as="p" hint-placeholder-count="6">
+          <li style="display: flex;"><article class="po-card" style="flex: 1;">
+            <div style="position: relative; height: 150px; background: var(--secondary); color: var(--muted-foreground); display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 14px; line-height: 20px;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="M21 16l-5-5-8 8"/></svg><span>Foto</span>
+              <sc-if value="{{p.hasDiscount}}" hint-placeholder-val="{{true}}"><span class="po-disc">{{p.discount}}</span></sc-if>
+              <button class="po-fav" type="button" aria-label="Favoritar {{p.name}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button></div>
+            <div style="padding: 12px; display: flex; flex-direction: column; flex: 1;">
+              <span style="font-size: 14px; line-height: 20px; color: var(--muted-foreground);">{{p.brand}}</span>
+              <h3 style="margin: 4px 0 0; font-size: 14px; line-height: 20px; min-height: 40px; font-weight: 500; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;">{{p.name}}</h3>
+              <div style="display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 8px; margin-top: 8px; min-height: 28px; font-variant-numeric: tabular-nums;">
+                <span style="font-family: 'Outfit', system-ui, sans-serif; font-weight: 600; font-size: 20px; line-height: 28px;">{{p.price}}</span>
+                <sc-if value="{{p.hasDiscount}}" hint-placeholder-val="{{true}}"><span style="font-size: 14px; line-height: 20px; color: var(--muted-foreground); text-decoration: line-through;">{{p.oldPrice}}</span></sc-if>
+              </div>
+              <button class="po-add" type="button" style="margin-top: auto;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11h10.2L20 8H6.2"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/></svg><span>Adicionar</span></button>
+            </div></article></li>
+        </sc-for></ul><div style="margin-top: 24px; display: flex; flex-direction: column; align-items: center; gap: 12px;"><p style="margin: 0; font-size: 14px; line-height: 20px; color: var(--muted-foreground);">Mostrando {{shown}} de {{total}}</p><a class="po-cta po-cta-ink" href="#" style="width: 100%; justify-content: center;">Carregar mais</a></div></div>
+  </main>
+  <footer style="position: absolute; left: 0; right: 0; bottom: 0; background: var(--secondary); border-top: 1px solid var(--border);">
+    <div style="padding: 40px 16px 0;">
+      <div style="margin-bottom: 24px;">
+        <a href="#" aria-label="Pet Oasis — página inicial" style="display: inline-flex; align-items: center; border-radius: 8px; color: var(--foreground); text-decoration: none;">
+          <sc-if value="{{isLight}}" hint-placeholder-val="{{true}}"><img src="/_blob/bb56abdbc0f3232af6c7845a562517da" alt="Pet Oasis" style="display: block; height: 40px; width: auto;"></sc-if>
+          <sc-if value="{{isDark}}" hint-placeholder-val="{{false}}"><span style="display: inline-flex; align-items: center; gap: 10px;"><img src="/_blob/f164b86734aa086b8a31cf297a4588ed" alt="" style="display: block; height: 36px; width: auto;"><span style="font-family: 'Outfit', system-ui, sans-serif; font-weight: 600; font-size: 22px; line-height: 28px;">Pet Oasis</span></span></sc-if>
+        </a>
+        <p style="margin: 12px 0 16px; max-width: 320px; font-size: 14px; line-height: 20px; color: var(--muted-foreground);">Tudo para o seu pet e um lar para quem precisa.</p>
+        <div style="display: flex; gap: 8px;">
+          <a class="po-soc" href="#" aria-label="Instagram"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8"/></svg></a>
+          <a class="po-soc" href="#" aria-label="Facebook"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z"/></svg></a>
+          <a class="po-soc" href="#" aria-label="WhatsApp"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-4.2A8 8 0 1 1 8.3 18.8L4 20z"/><path d="M9 9c0 3 3 6 6 6l1-2-2-1-1 .8c-1-.4-1.8-1.2-2.2-2.2L11.600 10 11 8 9 9z"/></svg></a>
+        </div>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 16px;">
+        <sc-for list="{{footerCols}}" as="col" hint-placeholder-count="3">
+          <nav aria-label="{{col.title}}">
+            <h3 style="margin: 0 0 8px; font-family: 'Outfit', system-ui, sans-serif; font-weight: 600; font-size: 16px; line-height: 24px;">{{col.title}}</h3>
+            <ul style="margin: 0; padding: 0; list-style: none;">
+              <sc-for list="{{col.links}}" as="l" hint-placeholder-count="4">
+                <li><a class="po-flink" href="#">{{l.label}}</a></li>
+              </sc-for>
+            </ul>
+          </nav>
+        </sc-for>
+        <div>
+          <h3 style="margin: 0 0 8px; font-family: 'Outfit', system-ui, sans-serif; font-weight: 600; font-size: 16px; line-height: 24px;">Contato</h3>
+          <ul style="margin: 0; padding: 0; list-style: none;">
+            <li style="display: flex; align-items: center; min-height: 44px; font-size: 14px; line-height: 20px;">[E-MAIL DE CONTATO]</li>
+            <li style="display: flex; align-items: center; min-height: 44px; font-size: 14px; line-height: 20px;">[TELEFONE / WHATSAPP]</li>
+            <li style="display: flex; align-items: center; min-height: 44px; font-size: 14px; line-height: 20px;">[HORÁRIO DE ATENDIMENTO]</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div style="margin: 32px 16px 0; border-top: 1px solid var(--border); padding: 20px 0; font-size: 14px; line-height: 20px; color: var(--muted-foreground);">© 2026 Pet Oasis. Todos os direitos reservados.</div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":390,"height":2450}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const t = this.props.theme === 'dark' ? 'dark' : 'light';
+    const st = this.state;
+    const mode = st.mode || 'cat', sort = st.sort || 'new', sp = st.sp || 'all', promo = !!st.promo, stock = !!st.stock, facet = st.facet || 'all';
+    const all = [
+      { brand: 'Golden', sp: ['DOG'], cents: 18990, name: 'Ração Golden Fórmula Cães Adultos Frango e Arroz', old: 'R$ 229,90', discount: '-17%', n: 9, stock: true, sub: 'seca', tags: ['natural', 'sem-corante'] },
+      { brand: 'Golden', sp: ['CAT'], cents: 15990, name: 'Ração Golden Fórmula Gatos Adultos Salmão', n: 8, stock: true, sub: 'seca', tags: ['natural'] },
+      { brand: 'Whiskas', sp: ['CAT'], cents: 6990, name: 'Ração Whiskas Gatos Adultos Carne', n: 7, stock: true, sub: 'seca', tags: [] },
+      { brand: 'Pedigree', sp: ['DOG'], cents: 9990, name: 'Ração Pedigree Cães Adultos Carne e Vegetais', n: 6, stock: true, sub: 'seca', tags: [] },
+      { brand: 'Golden', sp: ['DOG'], cents: 19990, name: 'Ração Golden Fórmula Cães Filhotes Frango', n: 5, stock: true, sub: 'seca', tags: ['natural', 'filhote'] },
+      { brand: 'Whiskas', sp: ['CAT'], cents: 7490, name: 'Ração Whiskas Gatos Filhotes Leite', n: 4, stock: false, sub: 'seca', tags: ['filhote'] },
+      { brand: 'Golden', sp: ['CAT'], cents: 14990, name: 'Ração Golden Gatos Castrados Frango', n: 3, stock: true, sub: 'seca', tags: ['natural'] },
+      { brand: 'Pedigree', sp: ['DOG'], cents: 2890, name: 'Ração Úmida Pedigree Cães Adultos Carne', old: 'R$ 3,50', discount: '-17%', n: 2, stock: true, sub: 'umida', tags: ['promocao'] },
+      { brand: 'Whiskas', sp: ['CAT'], cents: 290, name: 'Sachê Whiskas Gatos Adultos Carne ao Molho', n: 1, stock: true, sub: 'umida', tags: [] }
+    ];
+    const C = {
+      cat: { kicker: 'Categoria', title: 'Ração', sub: 'Ração seca e úmida para cães e gatos.', crumbs: ['Início', 'Alimentação', 'Ração'], facetTitle: 'Subcategorias', facets: [ ['all', 'Todas'], ['seca', 'Ração seca'], ['umida', 'Ração úmida'] ] },
+      brand: { kicker: 'Marca', title: 'Golden', sub: 'Todos os produtos da marca.', crumbs: ['Início', 'Marcas', 'Golden'], facets: null },
+      sp: { kicker: 'Espécie', title: 'Para gatos', sub: 'Tudo para o seu gato, em todas as categorias.', crumbs: ['Início', 'Gatos'], facetTitle: 'Categorias', facets: [ ['all', 'Todas'], ['a', 'Alimentação'], ['b', 'Higiene e Beleza'], ['c', 'Saúde'], ['d', 'Acessórios'], ['e', 'Conforto'], ['f', 'Brinquedos'] ] },
+      tag: { kicker: 'Tag', title: 'Natural', sub: 'Produtos com ingredientes naturais.', crumbs: ['Início', 'Tags', 'Natural'], facets: null }
+    }[mode];
+    const money = (c) => 'R$ ' + (c / 100).toFixed(2).replace('.', ',');
+    let list = all.filter((p) => (mode !== 'brand' || p.brand === 'Golden') && (mode !== 'sp' || p.sp.indexOf('CAT') >= 0) && (mode !== 'tag' || p.tags.indexOf('natural') >= 0) && (mode !== 'cat' || facet === 'all' || p.sub === facet) && (sp === 'all' || p.sp.indexOf(sp) >= 0) && (!promo || p.old) && (!stock || p.stock));
+    const cmp = { new: (a, b) => b.n - a.n, name: (a, b) => a.name.localeCompare(b.name, 'pt-BR'), asc: (a, b) => a.cents - b.cents, desc: (a, b) => b.cents - a.cents }[sort];
+    list = list.slice().sort(cmp);
+    const cc = (on) => on ? 'po-chip po-chip-on' : 'po-chip';
+    const set = (k, v) => () => this.setState({ [k]: v });
+    const opt = (key, label, cur, k) => ({ label, cls: cc(key === cur), pressed: key === cur ? 'true' : 'false', pick: set(k, key) });
+    const nm = C.crumbs.length;
+    return {
+      theme: t,
+      isLight: t === 'light',
+      isDark: t === 'dark',
+      kicker: C.kicker,
+      title: C.title,
+      sub: C.sub,
+      crumbs: C.crumbs.map((l, i) => ({ label: l, hasSep: i > 0, isLink: i < nm - 1, isLast: i === nm - 1 })),
+      hasFacets: !!C.facets,
+      facetTitle: C.facets ? C.facetTitle : '',
+      facetChips: C.facets ? C.facets.map((f) => opt(f[0], f[1], facet, 'facet')) : [],
+      modeChips: [opt('cat', 'Categoria', mode, 'mode'), opt('brand', 'Marca', mode, 'mode'), opt('sp', 'Espécie', mode, 'mode'), opt('tag', 'Tag', mode, 'mode')],
+      speciesChips: [
+        { label: 'Cães', cls: cc(sp === 'DOG'), pressed: sp === 'DOG' ? 'true' : 'false', pick: set('sp', sp === 'DOG' ? 'all' : 'DOG') },
+        { label: 'Gatos', cls: cc(sp === 'CAT'), pressed: sp === 'CAT' ? 'true' : 'false', pick: set('sp', sp === 'CAT' ? 'all' : 'CAT') },
+        { label: 'Em promoção', cls: cc(promo), pressed: promo ? 'true' : 'false', pick: set('promo', !promo) },
+        { label: 'Em estoque', cls: cc(stock), pressed: stock ? 'true' : 'false', pick: set('stock', !stock) }
+      ],
+      sortChips: [opt('new', 'Mais recentes', sort, 'sort'), opt('name', 'Nome', sort, 'sort'), opt('asc', 'Menor preço', sort, 'sort'), opt('desc', 'Maior preço', sort, 'sort')],
+      total: list.length,
+      shown: Math.min(list.length, 6),
+      products: list.slice(0, 6).map((p) => ({ name: p.name, brand: p.brand, price: money(p.cents), oldPrice: p.old || '', discount: p.discount || '', hasDiscount: !!p.old })),
+      footerCols: [
+        { title: 'Loja', links: [{ label: 'Produtos' }, { label: 'Cães' }, { label: 'Gatos' }, { label: 'Promoções' }] },
+        { title: 'Ajuda', links: [{ label: 'Perguntas frequentes' }, { label: 'Entrega e trocas' }, { label: 'Política de privacidade' }, { label: 'Termos de uso' }] }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

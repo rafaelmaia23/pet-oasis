@@ -1,7 +1,7 @@
 import type { Prisma } from "@/generated/prisma/client";
 
 /**
- * **Sessão viva** — o termo do glossário (`apps/api/CONTEXT.md`, seção Sessão)
+ * **Sessão viva** — o termo do glossário (`apps/api/GLOSSARY.md`, seção Sessão)
  * escrito uma vez só: `Session` com `usedAt` e `invalidatedAt` nulos e
  * `expiresAt` no futuro. É o que `GET /auth/sessions` lista, o que o teto de
  * sessões conta antes de despejar a mais velha, e o que `DELETE

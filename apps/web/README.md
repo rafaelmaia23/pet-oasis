@@ -78,14 +78,14 @@ para o stack inteiro (host, redes, proxy hosts), no [guia da raiz](../../docs/gu
 
 - [`CLAUDE.md`](CLAUDE.md) — o que é específico do web; o geral está no
   [`CLAUDE.md` da raiz](../../CLAUDE.md)
-- [`CONTEXT.md`](CONTEXT.md) — glossário do domínio (o mapa dos contextos é o
-  [`CONTEXT-MAP.md`](../../CONTEXT-MAP.md) da raiz)
+- [`GLOSSARY.md`](GLOSSARY.md) — glossário do domínio (o mapa dos contextos é o
+  [`GLOSSARY-MAP.md`](../../GLOSSARY-MAP.md) da raiz)
 - [`docs/adr/`](docs/adr/README.md) — decisões estruturais
 - [`docs/guides/deploy.md`](docs/guides/deploy.md) — deploy só do web; o do stack inteiro é o
   [da raiz](../../docs/guides/deploy.md)
 - [`docs/design-system.md`](docs/design-system.md) — direção visual, tokens e contrastes medidos
-- [`.scratch/fase-12-web-auth-spine/`](../../.scratch/fase-12-web-auth-spine/) — a spec
-  e as issues da Fase 12 (espinha de autenticação), no tracker da raiz
+- [Spec #6](https://github.com/rafaelmaia23/pet-oasis/issues/6) — a spec da Fase 12 (espinha
+  de autenticação) e as sub-issues dela, no GitHub Issues
 - [`integrating-with-the-api.md`](../api/docs/guides/integrating-with-the-api.md) —
   o guia da API para quem a consome: endereço, envelope de erro, sessão e as rotas que são
   contrato. **Primeira parada** para qualquer dúvida sobre o comportamento dela

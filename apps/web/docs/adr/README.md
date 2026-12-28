@@ -6,7 +6,7 @@
 > Fase 11): ADR novo ganha o próximo número e entra aqui. Decisão que vale para o sistema
 > inteiro — a fronteira entre os apps, o que é contrato — vive em `docs/adr/` da raiz.
 >
-> O vocabulário (o que cada termo significa) é o [`CONTEXT.md`](../../CONTEXT.md) do web; o
+> O vocabulário (o que cada termo significa) é o [`GLOSSARY.md`](../../GLOSSARY.md) do web; o
 > essencial acionável está no `CLAUDE.md`; o estado das tarefas, no `docs/todo.md` da raiz.
 
 ## Arquitetura

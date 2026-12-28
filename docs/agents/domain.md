@@ -2,8 +2,8 @@
 
 Como as skills de engenharia devem consumir a documentação de domínio deste repo ao explorar o
 código. O layout é **multi-contexto**, no formato da skill `domain-modeling` **sem adaptação**:
-[`CONTEXT-MAP.md`](../../CONTEXT-MAP.md) na raiz lista um contexto por app; cada app tem o
-próprio `CONTEXT.md` (glossário) e os próprios ADRs; decisões de sistema ficam em
+[`GLOSSARY-MAP.md`](../../GLOSSARY-MAP.md) na raiz lista um contexto por app; cada app tem o
+próprio `GLOSSARY.md` (glossário) e os próprios ADRs; decisões de sistema ficam em
 [`docs/adr/`](../adr/) da raiz.
 
 ## Antes de explorar, leia nesta ordem
@@ -12,10 +12,10 @@ próprio `CONTEXT.md` (glossário) e os próprios ADRs; decisões de sistema fic
    documento — e o **`CLAUDE.md` do app** em que vai mexer ([`apps/api/CLAUDE.md`](../../apps/api/CLAUDE.md),
    [`apps/web/CLAUDE.md`](../../apps/web/CLAUDE.md)): camadas, convenções e as regras de negócio
    **já decididas** (que não se re-decidem).
-2. **[`CONTEXT-MAP.md`](../../CONTEXT-MAP.md)** — em que contexto o assunto vive.
-3. **`CONTEXT.md` do app** — o que cada termo significa e os sinônimos a evitar. O da API é
-   [`apps/api/CONTEXT.md`](../../apps/api/CONTEXT.md), o do web é
-   [`apps/web/CONTEXT.md`](../../apps/web/CONTEXT.md); o porquê de cada termo não está lá, está
+2. **[`GLOSSARY-MAP.md`](../../GLOSSARY-MAP.md)** — em que contexto o assunto vive.
+3. **`GLOSSARY.md` do app** — o que cada termo significa e os sinônimos a evitar. O da API é
+   [`apps/api/GLOSSARY.md`](../../apps/api/GLOSSARY.md), o do web é
+   [`apps/web/GLOSSARY.md`](../../apps/web/GLOSSARY.md); o porquê de cada termo não está lá, está
    no ADR que ele aponta.
 4. **[`apps/<app>/docs/adr/README.md`](../../apps/api/docs/adr/README.md)** — é um **índice**, um
    roteador: uma linha por decisão, agrupada por tema, apontando o ADR que a contém.
@@ -34,16 +34,16 @@ próprio `CONTEXT.md` (glossário) e os próprios ADRs; decisões de sistema fic
 ```
 /
 ├── CLAUDE.md                     ← fluxo e regras transversais do monorepo
-├── CONTEXT-MAP.md                ← um contexto por app, com o caminho do CONTEXT.md de cada um
+├── GLOSSARY-MAP.md               ← um contexto por app, com o caminho do GLOSSARY.md de cada um
 ├── docs/
 │   ├── adr/                      ← decisões de SISTEMA (0001-…)
 │   ├── todo.md                   ← índice das fases (ver docs/agents/issue-tracker.md)
 │   ├── reference/backlog.md
 │   └── agents/                   ← este diretório
-├── .scratch/                     ← o tracker: specs e issues, versionado, único
+├── .scratch/                     ← arquivo histórico do tracker antigo (hoje: GitHub Issues)
 ├── apps/api/
 │   ├── CLAUDE.md                 ← o específico da stack + regras de negócio firmadas
-│   ├── CONTEXT.md                ← glossário do contexto (o que cada termo é)
+│   ├── GLOSSARY.md               ← glossário do contexto (o que cada termo é)
 │   ├── docs/
 │   │   ├── adr/
 │   │   │   ├── README.md         ← ÍNDICE por tema (leia este; é o roteador)
@@ -53,12 +53,12 @@ próprio `CONTEXT.md` (glossário) e os próprios ADRs; decisões de sistema fic
 │   │   ├── reference/            ← endpoints, política de log, schema, histórico
 │   │   └── guides/
 │   └── src/
-└── apps/web/                     ← mesmo desenho (CLAUDE.md, CONTEXT.md, docs/adr/ com o
+└── apps/web/                     ← mesmo desenho (CLAUDE.md, GLOSSARY.md, docs/adr/ com o
                                     README.md-índice), mais a direção visual em design-system.md
 ```
 
-Não existe `CONTEXT.md` na raiz — o repo tem mais de um contexto, então o que existe na raiz é
-o `CONTEXT-MAP.md`, como a skill pede. Não existe mais `docs/context/`: o que vivia lá virou um
+Não existe `GLOSSARY.md` na raiz — o repo tem mais de um contexto, então o que existe na raiz é
+o `GLOSSARY-MAP.md`, como a skill pede. Não existe mais `docs/context/`: o que vivia lá virou um
 ADR por decisão (migração de 2026-09-18, [`docs/adr/0001`](../adr/0001-domain-docs-follow-the-skill.md)).
 
 ## Ao acrescentar uma decisão
@@ -71,12 +71,12 @@ os dois juntos, senão a decisão fica inalcançável. Decisão que atravessa ap
 da raiz. Decisão revertida é **reescrita** narrando a reversão, nunca duplicada como decisão +
 errata; reversão grande marca o ADR antigo como `superseded by ADR-NNNN`.
 
-Termo novo ou termo que ganhou significado mais preciso vai para o `CONTEXT.md` do app — e **só
+Termo novo ou termo que ganhou significado mais preciso vai para o `GLOSSARY.md` do app — e **só
 o termo**, com a definição de uma ou duas linhas e os sinônimos a evitar. O glossário não guarda
 racional nem implementação; se a definição precisa de porquê, ela aponta para o ADR.
 
-Spec e issue de `.scratch/` **podem** ser citadas de um ADR ou de um comentário — são arquivos
-fixos do tracker versionado. Depois de mexer em doc, rode **`pnpm docs:check`** na raiz: ele
+Spec e issue **podem** ser citadas de um ADR ou de um comentário — pelo número no GitHub, ou
+pelo caminho quando são do arquivo em `.scratch/`. Depois de mexer em doc, rode **`pnpm docs:check`** na raiz: ele
 prova que todo caminho e toda âncora citados no monorepo (inclusive nos comentários de `src/`)
 existem de fato.
 

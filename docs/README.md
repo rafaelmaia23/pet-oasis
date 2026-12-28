@@ -9,11 +9,11 @@ Perdido? A pergunta é sempre "isto é trabalho, decisão, vocabulário ou consu
 
 | Onde | O que guarda | Vive |
 |---|---|---|
-| [`../.scratch/`](../.scratch/README.md) | O **tracker**: uma pasta por **esforço** (`fase-<n>-<slug>/`; uma fase tem um ou mais), com a spec e uma issue por arquivo — único para o monorepo | Enquanto o esforço existir; fechado, fica marcado |
+| [`../.scratch/`](../.scratch/README.md) | **Arquivo histórico** do tracker antigo em markdown; o tracker em uso é o GitHub Issues ([`agents/issue-tracker.md`](agents/issue-tracker.md)) | Sempre, sem trabalho novo |
 | [`todo.md`](todo.md) | O **índice** das fases: estado, ponteiro para a fase aberta, e o resumo destilado de cada fase fechada | Sempre |
 | [`reference/backlog.md`](reference/backlog.md) | Levantado e **conscientemente adiado** — sem fase, sem data | Sempre |
 | [`adr/`](adr/README.md) | Decisões **de sistema**, numeradas `NNNN-slug.md`: o monorepo e o tooling, a infra do sistema, a fronteira entre apps, o modo de trabalho. Uma linha por decisão no **índice**, agrupada por tema — ache a linha, abra só aquele ADR | Sempre |
-| [`../CONTEXT-MAP.md`](../CONTEXT-MAP.md) | O mapa dos contextos: um por app, com o caminho do `CONTEXT.md` (glossário) de cada um | Sempre |
+| [`../GLOSSARY-MAP.md`](../GLOSSARY-MAP.md) | O mapa dos contextos: um por app, com o caminho do `GLOSSARY.md` (glossário) de cada um | Sempre |
 | [`guides/`](guides/) | Como fazer, no que vale para o todo: [deploy do stack de produção](guides/deploy.md) (o de um app só vive no `docs/guides/` dele), [formas de fase](guides/todo-phases.md) | Sempre |
 | [`agents/`](agents/) | Como as skills de IA devem ler e escrever tudo isto | Sempre |
 
@@ -22,7 +22,7 @@ Perdido? A pergunta é sempre "isto é trabalho, decisão, vocabulário ou consu
 | Onde | O que guarda |
 |---|---|
 | `apps/<app>/CLAUDE.md` | O específico da stack: camadas, convenções, regras de negócio já decididas, comandos |
-| `apps/<app>/CONTEXT.md` | O **vocabulário** do contexto — glossário puro, formato da skill `domain-modeling` |
+| `apps/<app>/GLOSSARY.md` | O **vocabulário** do contexto — glossário puro, formato da skill `domain-modeling` |
 | `apps/<app>/docs/adr/` | O **porquê** de cada decisão do app, um ADR por decisão, com índice por tema em `README.md` |
 | `apps/<app>/docs/reference/`, `guides/` | Consulta pontual e como-fazer daquele app |
 
@@ -33,38 +33,38 @@ mais o [`design-system.md`](../apps/web/docs/design-system.md).
 ## O caminho de uma ideia até o código
 
 ```
-ideia crua          .scratch/fase-<n>-<slug>/                anotação, material de grilling
+ideia crua          conversa ou docs/reference/backlog.md    anotação, material de grilling
    ↓ /grill-with-docs — a grelha fecha as decisões, uma rodada por vez
    ↓ /to-spec
-desenho             .scratch/fase-<n>-<slug>/spec.md         spec: o quê e por quê
+desenho             issue de spec no GitHub                  spec: o quê e por quê
    ↓ /to-tickets
-execução            .scratch/fase-<n>-<slug>/issues/NN-*.md  uma issue = uma feat-branch = um contexto
+execução            sub-issues da spec                       uma issue = uma feat-branch = um contexto
    ↓ /implement — teste primeiro, em feat-branch por issue
 código              apps/<app>/src + tests, packages/<pkg>/src
    ↓ fecho da fase
 memória             docs/adr/ (sistema) e apps/<app>/docs/adr/ (app)   o porquê, para sempre
-                    apps/<app>/CONTEXT.md                               o vocabulário
+                    apps/<app>/GLOSSARY.md                              o vocabulário
                     docs/todo.md                                        o resultado, destilado
 ```
 
 Duas regras seguram o desenho:
 
-1. **A fronteira tracker × memória.** O `.scratch/` responde *o quê, por quê e em que ordem*
+1. **A fronteira tracker × memória.** O GitHub Issues responde *o quê, por quê e em que ordem*
    enquanto o trabalho corre; o [`todo.md`](todo.md) responde *o que de fato ficou pronto*,
-   depois. Enquanto a fase está aberta, o `todo.md` **aponta** para a pasta dela em vez de
+   depois. Enquanto a fase está aberta, o `todo.md` **aponta** para a issue de spec em vez de
    repeti-la — foi a duplicação entre os dois que produziu, na Fase 9, duas versões da mesma
    decisão envelhecendo em ritmos diferentes.
 2. **Decisão com explicação é ADR; vocabulário é glossário.** O porquê de uma escolha vai para
    um ADR numerado (do app, ou da raiz quando é de sistema) e ganha uma linha no índice; o termo
-   vai para o `CONTEXT.md` do app, sem racional. Spec e issue **podem** ser citadas de um ADR —
-   são arquivos fixos do tracker versionado, e é assim que a skill funciona; a regra antiga
+   vai para o `GLOSSARY.md` do app, sem racional. Spec e issue **podem** ser citadas de um ADR —
+   têm endereço estável, e é assim que a skill funciona; a regra antiga
    "permanente não cita efêmero" caiu na Fase 11 ([`adr/0001`](adr/0001-domain-docs-follow-the-skill.md)).
    O `pnpm docs:check` prova que todo caminho citado existe.
 
 ## Onde procurar o *porquê* de uma decisão
 
-Pelo mapa e pelo índice, nunca pela leitura em bloco: [`CONTEXT-MAP.md`](../CONTEXT-MAP.md)
-diz em que contexto o assunto vive; o `CONTEXT.md` do app diz o que cada termo significa; o
+Pelo mapa e pelo índice, nunca pela leitura em bloco: [`GLOSSARY-MAP.md`](../GLOSSARY-MAP.md)
+diz em que contexto o assunto vive; o `GLOSSARY.md` do app diz o que cada termo significa; o
 índice de ADRs tem uma linha por decisão — ache a linha e abra **só** aquele ADR. São três
 índices, um por dono: [`adr/README.md`](adr/README.md) aqui, para o que é de sistema;
 [`apps/api/docs/adr/README.md`](../apps/api/docs/adr/README.md) e

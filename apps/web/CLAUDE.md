@@ -186,15 +186,15 @@ delegam ao Turborepo e cobrem o web junto dos outros pacotes — para o web só,
 
 ## Onde está a documentação do web
 
-- **Vocabulário:** `CONTEXT.md` (glossário puro; formato da skill `domain-modeling`). Termo
+- **Vocabulário:** `GLOSSARY.md` (glossário puro; formato da skill `domain-modeling`). Termo
   novo entra lá, só o termo; o porquê vai para um ADR. O mapa dos contextos do sistema é o
-  `CONTEXT-MAP.md` da raiz.
+  `GLOSSARY-MAP.md` da raiz.
 - **O porquê de cada decisão:** um ADR por decisão em `docs/adr/`, índice em
   `docs/adr/README.md`. Decisão nova = ADR novo + linha no índice.
 - **Direção visual:** `docs/design-system.md` — tokens, contrastes medidos, o que foi editado
   nos componentes gerados pelo shadcn.
-- **Tracker e índice das fases:** na raiz — `.scratch/` (a espinha de autenticação é
-  `.scratch/fase-12-web-auth-spine/`, a Fase 12) e `docs/todo.md`.
+- **Tracker e índice das fases:** o tracker é o GitHub Issues (a espinha de autenticação, da
+  Fase 12, é a spec #6 e as sub-issues dela); o índice é o `docs/todo.md` da raiz.
 
 <!-- BEGIN:nextjs-agent-rules -->
 

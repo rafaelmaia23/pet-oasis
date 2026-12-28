@@ -7,7 +7,7 @@ Status: fechada em 2026-09-24 — porquê promovido a `apps/api/docs/adr/0203-au
 `docs/todo.md`
 
 O primeiro dos dois **esforços** da Fase 12, e ele vem antes por dependência: muda exatamente o
-que o esforço `fase-12-web-auth-spine` vai consumir (`.scratch/fase-12-web-auth-spine/`). A forma
+que o esforço `fase-12-web-auth-spine` vai consumir (spec #6 no GitHub Issues). A forma
 "uma fase, um ou mais esforços" é de `docs/adr/0002-tracker-folders-are-phases.md`.
 
 Nasce de uma revisão de arquitetura conduzida em 2026-09-22 (skill `improve-codebase-architecture`,
@@ -447,7 +447,7 @@ produção e a travessia que o teste faz da tabela.
   política de acesso alterada, nenhum campo novo. O 422 das 14 rotas **já acontece**: o que muda é
   o documento passar a dizer a verdade.
 - **O web.** Nenhum arquivo de `apps/web` é tocado aqui — é o outro esforço da Fase 12
-  (`.scratch/fase-12-web-auth-spine/`), e ele começa depois.
+  (spec #6 no GitHub Issues), e ele começa depois.
 - **Performance.** Nenhuma otimização é objetivo; se um aprofundamento mudar o número de queries,
   isso é regressão a evitar, não ganho a buscar.
 

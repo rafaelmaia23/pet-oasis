@@ -80,9 +80,9 @@ A API é o projeto `api` do workspace pnpm do monorepo e vive em **`apps/api`**.
 
 ## Onde está a documentação da API
 
-- **Vocabulário:** `CONTEXT.md` (glossário puro — o que cada termo é e os sinônimos a evitar;
+- **Vocabulário:** `GLOSSARY.md` (glossário puro — o que cada termo é e os sinônimos a evitar;
   formato da skill `domain-modeling`). Termo novo entra lá, só o termo; o porquê vai para um
-  ADR. O mapa dos contextos do sistema é o `CONTEXT-MAP.md` da raiz.
+  ADR. O mapa dos contextos do sistema é o `GLOSSARY-MAP.md` da raiz.
 - **O porquê de cada decisão:** um ADR por decisão em `docs/adr/`, com o **índice por tema** em
   `docs/adr/README.md` — leia o índice, ache a linha, abra **só** aquele ADR. Os `0001`–`0010`
   são as decisões estruturais; do `0011` em diante estão as que viviam nos antigos arquivos
@@ -91,7 +91,8 @@ A API é o projeto `api` do workspace pnpm do monorepo e vive em **`apps/api`**.
   (`schema.md`: por que uma coluna é assim, o que cada fase mudou, invariantes), histórico das
   fases (`history.md`).
 - **Como fazer:** `docs/guides/` — dev, deploy, integrar com a API, documentar endpoint.
-- **Tracker e índice das fases:** na raiz — `.scratch/` e `docs/todo.md`; backlog em
-  `docs/reference/backlog.md` da raiz.
+- **Tracker e índice das fases:** o tracker é o GitHub Issues (`docs/agents/issue-tracker.md`
+  da raiz; `.scratch/` é arquivo histórico); o índice é `docs/todo.md` e o backlog
+  `docs/reference/backlog.md`, na raiz.
 
 O mapa completo está em `docs/README.md`.

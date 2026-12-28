@@ -316,7 +316,7 @@ de sistema, no [índice de ADRs da raiz](../../docs/adr/README.md).
 | [`docs/README.md`](docs/README.md) | **O mapa**: o que é cada pasta de documentação e o caminho de uma ideia até o código |
 | [`docs/adr/README.md`](docs/adr/README.md) | Índice do *porquê* de cada decisão — uma linha por decisão, por tema, apontando o ADR |
 | [`docs/adr/`](docs/adr/) | Architecture Decision Records: as escolhas estruturais (`0001`–`0010`) e uma decisão por arquivo daí em diante |
-| [`docs/todo.md`](../../docs/todo.md) | Roadmap por fase (na raiz do monorepo), com o tracker em [`.scratch/`](../../.scratch/README.md) |
+| [`docs/todo.md`](../../docs/todo.md) | Roadmap por fase (na raiz do monorepo), com o tracker no GitHub Issues ([`issue-tracker.md`](../../docs/agents/issue-tracker.md)) |
 | [`docs/reference/`](docs/reference/) | Consulta pontual: [rotas](docs/reference/endpoints.md), [política de log](docs/reference/logging-policy.md), [backlog](../../docs/reference/backlog.md) |
 | [`docs/guides/`](docs/guides/) | Como fazer: [ambiente de dev](docs/guides/dev.md), [deploy da API](docs/guides/deploy.md), [documentar endpoint](docs/guides/documenting-endpoints.md) |
 | [`CLAUDE.md`](CLAUDE.md) | Convenções do projeto, escritas para orientar assistência de IA |

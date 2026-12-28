@@ -175,6 +175,20 @@ networks:
   proxy:
     external: true
 
+# Os dados de produção pertencem ao host, não ao stack — por isso `external:`, como
+# a rede `proxy`. Dois motivos:
+#   - onde eles moram no disco é decisão do servidor (volume com bind para o disco
+#     de dados), e caminho de host não se versiona aqui;
+#   - o Compose nunca apaga volume externo: um `down -v` por engano não leva o
+#     banco junto.
+# O `up` falha se eles não existirem, que é a mensagem certa: criar um volume vazio
+# em silêncio subiria uma produção sem dados. O `name:` é o que o Compose já gerava,
+# para o host existente continuar valendo. Criação em host novo:
+# docs/guides/deploy.md, "Volumes de dados".
 volumes:
   prod_pgdata:
+    external: true
+    name: pet-oasis-prod_prod_pgdata
   prod_redisdata:
+    external: true
+    name: pet-oasis-prod_prod_redisdata

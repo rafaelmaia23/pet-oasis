@@ -45,6 +45,35 @@ papel a mais, que é do stack e não dela: é o `--env-file` de **interpolação
 ([API](../../apps/api/docs/guides/deploy.md#o-envproduction-da-api),
 [web](../../apps/web/docs/guides/deploy.md#o-envproduction-do-web)).
 
+## Volumes de dados
+
+O Postgres e o Redis de produção gravam em dois volumes que são **do host**, declarados
+`external:` no compose: o stack os usa, mas não os cria nem os apaga. O `up` **falha se eles não
+existirem** — melhor do que subir uma produção vazia em silêncio —, e um `down -v` por engano não
+leva o banco junto. Em host novo, antes do primeiro `prod:up`:
+
+```bash
+docker volume create pet-oasis-prod_prod_pgdata
+docker volume create pet-oasis-prod_prod_redisdata
+```
+
+Assim os dados ficam em `/var/lib/docker/volumes`, no disco do sistema. Se o servidor tem um disco
+de dados à parte (é o caso do nosso, em `/mnt/data`), crie cada volume apontando para lá — o
+diretório precisa existir antes:
+
+```bash
+sudo mkdir -p /mnt/data/pet-oasis/prod_pgdata /mnt/data/pet-oasis/prod_redisdata
+docker volume create --opt type=none --opt o=bind \
+  --opt device=/mnt/data/pet-oasis/prod_pgdata pet-oasis-prod_prod_pgdata
+docker volume create --opt type=none --opt o=bind \
+  --opt device=/mnt/data/pet-oasis/prod_redisdata pet-oasis-prod_prod_redisdata
+```
+
+> ⚠️ Com `device`, `docker volume rm` apaga só a **definição** do volume; os arquivos continuam
+> no diretório. Para mover dados existentes: pare o stack, copie com `cp -a` como root (o dono dos
+> arquivos é o uid do container), confira a cópia, e só então remova o volume antigo e recrie-o
+> com o mesmo nome.
+
 ## Redes
 
 O Compose de produção declara **três** redes, com papéis distintos. A API é o único serviço nas

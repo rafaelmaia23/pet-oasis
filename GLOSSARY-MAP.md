@@ -1,18 +1,18 @@
-# Context Map
+# Glossary Map
 
 O Pet Oasis é um sistema com mais de um contexto: cada app do monorepo é um contexto, com o
-próprio glossário (`CONTEXT.md`, formato da skill `domain-modeling`) e os próprios ADRs
+próprio glossário (`GLOSSARY.md`, formato da skill `domain-modeling`) e os próprios ADRs
 (`docs/adr/`, índice em `README.md`). Decisões que atravessam contextos vivem em
 [`docs/adr/`](./docs/adr/) da raiz.
 
 ## Contexts
 
-- **API** ([`apps/api/CONTEXT.md`](./apps/api/CONTEXT.md)): o domínio do pet shop — usuários e
+- **API** ([`apps/api/GLOSSARY.md`](./apps/api/GLOSSARY.md)): o domínio do pet shop — usuários e
   perfis, autorização, sessões, pets e catálogo (produto, variante, marca, categoria, tag,
   imagem). Dona dos dados e das regras de negócio. O glossário diz *o que* cada termo é; o
   *porquê* está nos ADRs da API (índice em
   [`apps/api/docs/adr/README.md`](./apps/api/docs/adr/README.md)).
-- **Web** ([`apps/web/CONTEXT.md`](./apps/web/CONTEXT.md)): a vitrine, a área do cliente e o
+- **Web** ([`apps/web/GLOSSARY.md`](./apps/web/GLOSSARY.md)): a vitrine, a área do cliente e o
   back-office, renderizados no servidor e falando com a API por BFF. Não tem dado próprio. O
   *porquê* está nos ADRs do web (índice em
   [`apps/web/docs/adr/README.md`](./apps/web/docs/adr/README.md)).

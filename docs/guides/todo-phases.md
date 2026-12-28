@@ -1,8 +1,8 @@
 # As duas formas de uma fase no `todo.md`
 
 O [`todo.md`](../todo.md) é o **índice** das fases, não o caderno de trabalho — o caderno é a
-pasta de cada **esforço** em [`.scratch/`](../../.scratch/) (`fase-<n>-<slug>/`; uma fase tem um
-ou mais). Cada fase aparece no índice de **uma de duas formas**, e qual delas depende só de a
+issue de spec de cada **esforço** no GitHub, com as sub-issues dela (uma fase tem um esforço ou
+mais; ver [`../agents/issue-tracker.md`](../agents/issue-tracker.md)). Cada fase aparece no índice de **uma de duas formas**, e qual delas depende só de a
 fase estar aberta ou fechada — e ela está aberta enquanto sobrar esforço dela sem fechar.
 
 ## Fase aberta — enquanto está em execução
@@ -13,9 +13,9 @@ nas issues.
 ```markdown
 ## 🔄 Fase <n> — <título>
 > O recorte da fase em uma ou duas linhas, e um **ponteiro por esforço**:
-> `.scratch/fase-<n>-<slug>/`, onde vivem a spec e as issues daquele esforço.
-- 🔄 `fase-<n>-<slug>`: o recorte do esforço em uma linha. Progresso: <k> de <total> issues.
-- ⬜ `fase-<n>-<outro-slug>`: idem, para o esforço que ainda não começou (a pasta nasce com o
+> o link da issue de spec, de onde saem as sub-issues daquele esforço.
+- 🔄 `fase-<n>-<slug>`: o recorte do esforço em uma linha. Spec #<s>; <k> de <total> issues.
+- ⬜ `fase-<n>-<outro-slug>`: idem, para o esforço que ainda não começou (a spec nasce com o
   planejamento dele).
 ```
 
@@ -39,27 +39,24 @@ esforço**, cada um escrito no fecho do seu. O molde, praticado nas Fases 7, 8 e
 ```
 
 Ordem de grandeza: uma fase de 14 issues cabe em ~10 bullets. O detalhe de execução continua
-recuperável — nas issues, que não são apagadas, e no histórico do git.
+recuperável — nas issues fechadas, que não são apagadas, e no histórico do git.
 
 ## As três regras da transição
 
 1. **Encolher é trabalho de fecho do próprio esforço**, não do esforço seguinte nem da fase
-   seguinte. O `docs:check` cobra a linha `Status:` por `spec.md` — ou seja, por esforço.
+   seguinte.
 2. **Migrar antes de fechar.** Cada decisão nomeada na spec precisa ter dono em
    um ADR (do app, ou da raiz quando é de sistema) **antes** de a fase fechar. Decisão sem dono não fecha:
    escrever o dono é o trabalho. Na prática, isso quer dizer montar uma tabela de rastreio
    (decisão → arquivo de destino) e conferi-la.
-3. **A spec é marcada, não apagada.** No fecho, a primeira linha do `spec.md` vira
-   `Status: fechada em <AAAA-MM-DD> — porquê promovido a <caminhos>`, e o
-   `pnpm docs:check` exige que os caminhos nomeados existam. É o marcador que repõe a
-   força que o antigo "apagar a spec" dava à regra 2 — e é o que impede alguém de ler uma
-   spec morta como corrente.
+3. **A spec é marcada e fechada, não apagada.** No fecho, a issue de spec ganha o comentário
+   `fechada em <AAAA-MM-DD> — porquê promovido a <caminhos>` e é fechada. O `pnpm docs:check`
+   não lê o GitHub: conferir que os caminhos existem é parte do fecho. É o marcador que
+   sustenta a regra 2.
 
 ## Numeração
 
 A numeração de fase é **global e nunca reinicia** — os "ciclos" agrupam a leitura, não a
-contagem. O número da issue é **local ao esforço** e reinicia em `01`. A branch é o **nome da
-pasta do esforço** (`fase-12-module-depth`), e a de issue carrega esse nome
-(`feat/fase-12-module-depth-<NN>-<slug>`): dois esforços da mesma fase compartilham o `<n>`,
-então um `feat/fase-12-<NN>-…` seria ambíguo. O porquê da forma está em
-[`../adr/0002`](../adr/0002-tracker-folders-are-phases.md).
+contagem. O número da issue é o do GitHub. A branch do esforço é `fase-<n>-<slug>`
+(`fase-12-web-auth-spine`) e a de issue é `feat/fase-<n>-<issue>-<slug>`. O porquê da forma
+está em [`../adr/0002`](../adr/0002-tracker-folders-are-phases.md).

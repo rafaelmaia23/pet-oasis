@@ -16,7 +16,7 @@ uploads/
 # Originais das imagens do seed fake (9.11/AB1) — só o base64 derivado é versionado.
 assets-inbox/
 
-# `.scratch/` é VERSIONADO (Fase 10): é o tracker — specs e issues vivem lá.
-# Deixou de ser rascunho fora do git; ver .scratch/README.md e docs/README.md.
+# `.scratch/` é VERSIONADO (Fase 10): é o arquivo histórico do tracker antigo.
+# Trabalho novo vive no GitHub Issues; ver .scratch/README.md e docs/README.md.
 
 .learning/

@@ -14,7 +14,7 @@
  * JavaScript nem viajar em requisição de terceiro site.
  *
  * **O BFF do web espelha esta política** (esforço `fase-12-web-auth-spine`,
- * `.scratch/fase-12-web-auth-spine/issues/04-session-module-and-auth-bff.md`):
+ * issue #11 no GitHub):
  * o cookie de sessão do front é do domínio dele e carrega o refresh token, com
  * o mesmo prazo de 7 dias deslizantes. São dois cookies em dois domínios, não
  * um só — mas quem mexer aqui em `sameSite` ou no TTL precisa olhar lá, senão

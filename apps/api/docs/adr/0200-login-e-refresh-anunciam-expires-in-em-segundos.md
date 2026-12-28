@@ -1,7 +1,7 @@
 # Login e refresh anunciam `expiresIn`, em segundos, derivado do `JWT_EXPIRES_IN` (11.16)
 
 > Decisão da Fase 11 (issue 16), registrada em 2026-09-21. Nasceu da issue `00` da Fase 12
-> (`.scratch/fase-12-web-auth-spine/issues/00-api-side-prerequisites.md`): o guia de integração
+> (issue #7 no GitHub): o guia de integração
 > proibia o cliente de decodificar o JWT, mas não lhe dava outro jeito de saber quando o access
 > token expira. Contexto de execução em
 > `.scratch/fase-11-monorepo/issues/16-session-response-with-expires-in.md`.

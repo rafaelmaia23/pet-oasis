@@ -1,9 +1,9 @@
 # Triage Labels
 
-As skills falam em cinco papéis canônicos de triagem. Este arquivo mapeia cada papel para a string
-usada de fato neste repo. **Mantivemos os nomes padrão** — a string é igual ao papel.
+As skills falam em cinco papéis canônicos de triagem. Cada um é uma **label do GitHub** com o
+mesmo nome.
 
-| Papel nas skills | Rótulo aqui | Significado |
+| Papel nas skills | Label no GitHub | Significado |
 | --- | --- | --- |
 | `needs-triage` | `needs-triage` | Precisa ser avaliado antes de virar trabalho |
 | `needs-info` | `needs-info` | Esperando informação de quem reportou |
@@ -11,19 +11,9 @@ usada de fato neste repo. **Mantivemos os nomes padrão** — a string é igual 
 | `ready-for-human` | `ready-for-human` | Exige implementação humana (ou decisão de negócio pendente) |
 | `wontfix` | `wontfix` | Não será feito |
 
-## Como o rótulo é gravado
-
-Não há tracker externo com labels (ver `docs/agents/issue-tracker.md`), então o rótulo é uma linha
-`Triagem: <rótulo>` logo abaixo do item, em `docs/todo.md` ou em `docs/reference/backlog.md`:
-
-```markdown
-- ⬜ Comprimento máximo em todo campo de texto
-  Triagem: ready-for-agent
-```
-
-Item sem linha `Triagem:` conta como `needs-triage`: o default é "ainda não avaliado", nunca
-"pronto para rodar". A linha some quando o item é concluído — o emoji de estado (`✅`/`⬜`/`🔄`/`🔸`)
-é o que sobrevive.
+Aplique com `gh issue edit <n> --add-label <label>`; uma issue carrega um papel por vez. Issue
+aberta sem nenhuma delas conta como `needs-triage`: o default é "ainda não avaliado", nunca
+"pronto para rodar". A issue de spec pai não leva label de triagem.
 
 ## Onde a triagem para
 

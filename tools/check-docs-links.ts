@@ -6,7 +6,7 @@
  *
  * Existe porque a documentação é referenciada de lugares que envelhecem em
  * ritmos diferentes — os próprios docs, comentários em `src/` de cada app, os
- * READMEs, o tracker — e um caminho quebrado só aparece quando alguém tenta
+ * READMEs, o arquivo do tracker — e um caminho quebrado só aparece quando alguém tenta
  * seguir o link. Roda em cada fecho de issue, junto de `typecheck` e `lint`.
  *
  * Num monorepo há dois `docs/`: o da raiz (sistema) e o de cada app. Uma menção
@@ -15,10 +15,11 @@
  * é citado com o prefixo, `apps/api/docs/<arquivo>.md`, e resolve da raiz. Se o pacote
  * não tem o arquivo, a raiz é tentada — é como um app cita `docs/todo.md`.
  *
- * O tracker (`.scratch/`) só existe na raiz, então uma menção a ele — a pasta de
- * um esforço ou um arquivo dele — resolve sempre da raiz. E a forma das pastas do
- * tracker também é regra checada aqui: pasta = esforço, `fase-<n>-<slug>/`, com
- * `spec.md` dentro (`docs/adr/0002-tracker-folders-are-phases.md`).
+ * O `.scratch/` é o arquivo histórico do tracker antigo (o atual é o GitHub Issues,
+ * que este script não lê: `docs/adr/0002-tracker-folders-are-phases.md`). Ele só
+ * existe na raiz, então uma menção a ele — a pasta de um esforço ou um arquivo
+ * dele — resolve sempre da raiz. E a forma das pastas do arquivo também é checada
+ * aqui: pasta = esforço, `fase-<n>-<slug>/`, com `spec.md` dentro.
  *
  * Uso: `pnpm docs:check` (na raiz)
  */
@@ -90,12 +91,12 @@ const CLOSED_SPEC = /^Status:\s*fechada\b/;
  */
 const DOC_PATH = String.raw`((?:apps|packages)\/[\w-]+\/)?(docs\/[\w./-]+\.md)`;
 const CLOSED_SPEC_DESTINATION = new RegExp(
-  String.raw`\b(?:${DOC_PATH}|CLAUDE\.md|CONTEXT\.md)`,
+  String.raw`\b(?:${DOC_PATH}|CLAUDE\.md|GLOSSARY\.md)`,
 );
 const DOC_MENTION = new RegExp(String.raw`(?<![\w/.-])${DOC_PATH}\b`, "g");
 
 /**
- * Uma menção ao tracker como aparece em prosa: a pasta de uma fase, com ou sem a
+ * Uma menção ao arquivo do tracker como aparece em prosa: a pasta de uma fase, com ou sem a
  * barra final (`.scratch/fase-11-monorepo/`), ou um caminho dentro dela
  * (`.scratch/fase-11-monorepo/issues/07-root-docs-skeleton.md`). O que vier depois
  * é resolvido inteiro contra a raiz, então um segmento com erro de digitação
@@ -105,16 +106,15 @@ const DOC_MENTION = new RegExp(String.raw`(?<![\w/.-])${DOC_PATH}\b`, "g");
  */
 const SCRATCH_MENTION = /(?<![\w/.-])\.scratch\/[\w.-]+(?:\/[\w./-]*)?/g;
 
-/** O tracker só existe na raiz; toda menção a ele resolve daqui. */
+/** O arquivo do tracker só existe na raiz; toda menção a ele resolve daqui. */
 const SCRATCH_DIR = join(ROOT, ".scratch");
 
 /**
- * A forma de uma pasta do tracker: **pasta = esforço**, `fase-<n>-<slug>`, com o
+ * A forma de uma pasta do arquivo do tracker: **pasta = esforço**, `fase-<n>-<slug>`, com o
  * número global da fase sem zero à esquerda (o mesmo da branch do esforço, que é o
  * nome da pasta) e o slug em kebab-case. Dois esforços da mesma fase compartilham o
  * número, então o padrão é checado **por diretório** e não exige número único. O
- * porquê — e para onde vai o trabalho que não é de nenhuma fase — está em
- * `docs/adr/0002-tracker-folders-are-phases.md`.
+ * porquê está em `docs/adr/0002-tracker-folders-are-phases.md`.
  */
 const EFFORT_FOLDER = /^fase-[1-9]\d*-[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
@@ -207,7 +207,7 @@ function report(file: string, line: number | null, message: string): void {
   problems.push({ file: relative(ROOT, file), line, message });
 }
 
-// A forma do tracker: cada diretório de `.scratch/` é um esforço de uma fase, nomeado
+// A forma do arquivo do tracker: cada diretório de `.scratch/` é um esforço de uma fase, nomeado
 // `fase-<n>-<slug>`, e tem a `spec.md` dele.
 for (const dir of listDirs(SCRATCH_DIR)) {
   const name = relative(SCRATCH_DIR, dir);
@@ -247,7 +247,7 @@ for (const file of collectFiles(ROOT)) {
 
     // Links markdown relativos: [texto](caminho.md#ancora)
     if (isMarkdown) {
-      // Link para uma pasta (`](../.scratch/fase-12-web-auth-spine/)`): só a
+      // Link para uma pasta (`](../.scratch/fase-11-monorepo/)`): só a
       // existência, não há âncora.
       for (const match of line.matchAll(/]\(([^)\s:]+\/)\)/g)) {
         const target = match[1];
@@ -296,7 +296,7 @@ for (const file of collectFiles(ROOT)) {
       }
     }
 
-    // Menções ao tracker: `.scratch/fase-11-monorepo/` ou um caminho dentro dela.
+    // Menções ao arquivo do tracker: `.scratch/fase-11-monorepo/` ou um caminho dentro dela.
     // É o que prova que renomear uma pasta de fase não deixou ponteiro para trás.
     for (const match of line.matchAll(SCRATCH_MENTION)) {
       if (line[match.index + match[0].length] === "<") continue;
@@ -316,4 +316,4 @@ if (problems.length > 0) {
   process.exit(1);
 }
 
-console.log("✓ documentação: caminhos, âncoras e pastas do tracker em ordem");
+console.log("✓ documentação: caminhos, âncoras e arquivo do tracker em ordem");

@@ -14,8 +14,8 @@ Monorepo do Pet Oasis — um pet shop online. Gerido por **pnpm workspaces**
 | `packages/biome-config` | Base do Biome (`@pet-oasis/biome-config`): formatter, linter e estilo; cada app estende e acrescenta só os ignores que são seus |
 | [`packages/api-contracts`](packages/api-contracts/README.md) | O que atravessa a rede entre a API e os clientes (`@pet-oasis/api-contracts`): schemas Zod de request, views de resposta, enums de domínio, nomes de role/feature e shape de erro; só depende de `zod`, consumido do fonte TS |
 | [`docs/`](docs/README.md) | Documentação do **sistema**: ADRs de sistema, [índice das fases](docs/todo.md), [backlog](docs/reference/backlog.md), o [deploy do stack](docs/guides/deploy.md) e a config das skills |
-| [`.scratch/`](.scratch/README.md) | O tracker, único para o monorepo: uma pasta por **esforço** (`fase-<n>-<slug>/`; uma fase tem um ou mais), com a spec e uma issue por arquivo |
-| [`CONTEXT-MAP.md`](CONTEXT-MAP.md) | O mapa dos contextos — um por app, com o glossário (`CONTEXT.md`) de cada um |
+| [`.scratch/`](.scratch/README.md) | Arquivo histórico do tracker antigo em markdown; o tracker em uso é o GitHub Issues |
+| [`GLOSSARY-MAP.md`](GLOSSARY-MAP.md) | O mapa dos contextos — um por app, com o glossário (`GLOSSARY.md`) de cada um |
 | `infra/` | O stack Compose do **sistema** (base + overrides `dev`/`test`/`prod`): API, web, Postgres, Redis e mailpit num projeto só por ambiente |
 | `tools/` | Scripts da raiz que não pertencem a pacote nenhum (o `docs:check`) |
 
@@ -35,8 +35,8 @@ gh auth status                       # confirma o login e o protocolo `ssh`
 ```
 
 Um remoto HTTPS faz o `git push` cair no askpass do desktop, que não existe num terminal sem
-sessão gráfica — é o que trava quem trabalha por agente. O `gh` aqui é para **push, PR e CI**:
-GitHub Issues não está em uso ([`docs/agents/issue-tracker.md`](docs/agents/issue-tracker.md)).
+sessão gráfica — é o que trava quem trabalha por agente. O `gh` aqui é para push, PR, CI e para o
+tracker, que é o GitHub Issues ([`docs/agents/issue-tracker.md`](docs/agents/issue-tracker.md)).
 
 ## Comandos da raiz
 

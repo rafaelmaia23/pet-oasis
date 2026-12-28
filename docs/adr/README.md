@@ -2,7 +2,7 @@
 
 > **Não leia este índice inteiro, e não leia todos os ADRs.** Ele é um roteador: ache a
 > decisão de que você precisa e abra **só** o ADR dela. O protocolo é o mesmo da API e do web —
-> mapa (`CONTEXT-MAP.md`) → glossário do app (`CONTEXT.md`) → índice → um ADR.
+> mapa (`GLOSSARY-MAP.md`) → glossário do app (`GLOSSARY.md`) → índice → um ADR.
 >
 > Aqui ficam as decisões **de sistema**: a fronteira entre os apps, o que é contrato, o
 > tooling do workspace, a infra que serve o todo e o modo de trabalho. Decisão que é de um app
@@ -46,10 +46,10 @@
 ## Modo de trabalho e documentação
 
 - [`0001`](0001-domain-docs-follow-the-skill.md) A documentação de domínio segue a skill
-  `domain-modeling` sem adaptação — `CONTEXT.md` é glossário puro, decisão com explicação é ADR
-- [`0002`](0002-tracker-folders-are-phases.md) Cada pasta do tracker é um **esforço** de uma
-  fase, nomeada `fase-<n>-<slug>` — a fase é capítulo do roadmap, o esforço é a unidade de
-  branch e de entrega
+  `domain-modeling` sem adaptação — `GLOSSARY.md` é glossário puro, decisão com explicação é ADR
+- [`0002`](0002-tracker-folders-are-phases.md) O tracker é o **GitHub Issues**: cada esforço é
+  uma issue de spec com sub-issues — a fase é capítulo do roadmap, o esforço é a unidade de
+  branch e de entrega, e `.scratch/` é arquivo histórico
 
 ---
 

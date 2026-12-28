@@ -2,7 +2,7 @@
  * A fiação do contrato no web, provada em tempo de tipo.
  *
  * Este módulo **não** é o cliente HTTP — esse é a Fase 12, e está descrito em
- * `.scratch/fase-12-web-auth-spine/issues/03-api-client-and-e2e-harness.md`.
+ * na issue #10 do GitHub.
  * Ele existe para o que a Fase 11 foi feita: o web lê o contrato do mesmo lugar
  * onde a API o escreve (`@pet-oasis/api-contracts`, por `workspace:*`), então
  * renomear um campo de uma view ou de um schema de request quebra o `typecheck`

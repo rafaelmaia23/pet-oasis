@@ -15,7 +15,7 @@ inteiro — fluxo, regras transversais, onde mora cada documento. O que é espec
 | `packages/tsconfig` | Presets de TypeScript (`@pet-oasis/tsconfig`): base estrito + um por alvo (Node, Next, biblioteca) | — |
 | `packages/biome-config` | Base do Biome (`@pet-oasis/biome-config`); cada app estende e acrescenta só os ignores que são seus | — |
 | `docs/` | Documentação do **sistema**: ADRs de sistema (índice em `docs/adr/README.md`), índice das fases, backlog, guias do sistema (o **deploy do stack** é `docs/guides/deploy.md`) e config das skills | `docs/README.md` |
-| `.scratch/` | O **tracker**: uma pasta por **esforço** (`fase-<n>-<slug>/`, provado pelo `docs:check`; uma fase tem um ou mais), com a spec e uma issue por arquivo | `.scratch/README.md` |
+| `.scratch/` | **Arquivo histórico** do tracker antigo em markdown (Fases 10 e 11 e o esforço `fase-12-module-depth`). O tracker em uso é o **GitHub Issues** (`docs/agents/issue-tracker.md`) | `.scratch/README.md` |
 | `infra/` | O stack Compose do **sistema** (base + overrides `dev`/`test`/`prod`, projeto `pet-oasis-{dev,test,prod}`): API, web, Postgres, Redis, mailpit. Os `prod:*` da raiz o sobem inteiro ou um serviço só; em dev e teste quem o invoca é a API (o web roda no host) | — |
 | `tools/` | Scripts da raiz que não pertencem a pacote nenhum (hoje o `docs:check`) | — |
 
@@ -51,15 +51,15 @@ Todo trabalho novo segue **teste primeiro, código depois**, no padrão dos test
 - **`main` é produção.** **NENHUM** commit é feito direto nela — nunca, em hipótese alguma, nem mesmo commit de documentação ou de planejamento. `main` só recebe merge vindo de `dev`. No futuro esse merge dispara **deploy automático**, então tratar `main` como intocável não é preciosismo: é o que impede um commit de doc de virar um deploy.
 - **`dev` é a base de integração** e existe sempre. Toda branch de esforço sai dela.
 - Uma **fase** do roadmap (ver `docs/todo.md`) é um capítulo: um número global, um título, uma entrada no `todo.md`. Ela não é branch nem PR — ela agrupa de um a n **esforços**, e fecha quando o último deles fecha.
-- O **esforço** é a unidade de trabalho e de entrega: uma pasta `.scratch/fase-<n>-<slug>/` e uma branch **com o mesmo nome da pasta** (ex.: `fase-12-module-depth`), criada a partir da `dev`. O commit de **planejamento** do esforço (a spec e as issues daquela pasta) é o primeiro commit dessa branch — nunca vai direto na `dev` nem na `main`. O porquê da forma está em `docs/adr/0002-tracker-folders-are-phases.md`.
-- Cada **issue** tem sua própria branch criada a partir da branch do esforço, nomeada `feat/<nome-do-esforço>-<NN>-<slug>` (ex.: `feat/fase-12-module-depth-02-error-codes`), onde `<NN>` é o número do arquivo em `.scratch/fase-<n>-<slug>/issues/`. Ao terminar (testes + `typecheck` + `lint` + `docs:check` verdes), **mergeia de volta na branch do esforço** (`--no-ff`, com a mensagem de merge padrão do Git — sem `-m`) e apaga a branch da issue.
+- O **esforço** é a unidade de trabalho e de entrega: uma **issue de spec** no GitHub, com uma sub-issue por fatia, e uma branch `fase-<n>-<slug>` (ex.: `fase-12-web-auth-spine`), criada a partir da `dev`. O que o planejamento produzir de arquivo (ADR, termo no glossário) é commitado nessa branch — nunca vai direto na `dev` nem na `main`. O porquê da forma está em `docs/adr/0002-tracker-folders-are-phases.md`.
+- Cada **issue** tem sua própria branch criada a partir da branch do esforço, nomeada `feat/fase-<n>-<issue>-<slug>` (ex.: `feat/fase-12-10-api-client`), onde `<issue>` é o número da issue no GitHub. Ao terminar (testes + `typecheck` + `lint` + `docs:check` verdes), **mergeia de volta na branch do esforço** (`--no-ff`, com a mensagem de merge padrão do Git — sem `-m`) e apaga a branch da issue.
 - Ao concluir o **esforço inteiro**, abre-se um **PR** da branch dele para a `dev` e espera-se o **CI verde** (`.github/workflows/ci.yml`: typecheck, lint e testes do que o esforço afetou, `docs:check` do repo inteiro, mais o commitlint de cada commit do PR); só então a branch do esforço é mergeada na `dev` (`--no-ff`). O verde do PR é a barreira; a máquina de quem mergeia não é.
 - Depois de a suíte completa passar na `dev`, abre-se o **PR `dev` → `main`**, espera-se o CI verde de novo, e a `dev` é mergeada na `main` e **uma `dev` nova é aberta a partir da `main`**. O push em `dev` e em `main` também roda o CI: o verde fica visível fora da máquina de quem mergeou.
-- Trabalho que não pertence a nenhuma fase (correção pontual, mudança de doc, ajuste de processo) também sai da `dev`, em branch própria com nome descritivo (ex.: `docs/tracker-efforts`, `fix/<slug>`), e volta pra `dev` por merge `--no-ff`. Não ganha pasta no tracker.
+- Trabalho que não pertence a nenhuma fase (correção pontual, mudança de doc, ajuste de processo) também sai da `dev`, em branch própria com nome descritivo (ex.: `docs/tracker-efforts`, `fix/<slug>`), e volta pra `dev` por merge `--no-ff`. Não precisa de issue.
 
-Resumo do fluxo: `dev` → `fase-<n>-<slug>` (o esforço) → `feat/fase-<n>-<slug>-<NN>-<titulo>` → merge na branch do esforço → (fim do esforço, PR com CI verde) merge na `dev` → (suíte verde, PR com CI verde) merge na `main` + nova `dev`.
+Resumo do fluxo: `dev` → `fase-<n>-<slug>` (o esforço) → `feat/fase-<n>-<issue>-<titulo>` → merge na branch do esforço → (fim do esforço, PR com CI verde) merge na `dev` → (suíte verde, PR com CI verde) merge na `main` + nova `dev`.
 
-**A numeração de fase é global ao sistema e nunca reinicia; a da issue é local ao esforço e reinicia em `01`.** Uma fase que toca API, contrato e web tem um número só, e dois esforços da mesma fase compartilham esse número — é por isso que a branch de issue carrega o nome do esforço, e não só o número. O roadmap é agrupado em **ciclos** (Ciclo 1 = fundação, Fases 1–8; Ciclo 2 = domínio pet shop, Fase 9 em diante), mas o ciclo é só agrupamento de leitura no `docs/todo.md`: a fase seguinte à 9 é a 10, não "Ciclo 2 fase 2". O `<n>` do nome da branch depende disso — dois "fase-1" em ciclos diferentes tornariam o histórico ambíguo.
+**A numeração de fase é global ao sistema e nunca reinicia; a da issue é a do GitHub, única no repositório.** Uma fase que toca API, contrato e web tem um número só, e dois esforços da mesma fase compartilham esse número — o número da issue é o que mantém as branches sem ambiguidade. (Nos esforços arquivados em `.scratch/`, o número era local ao esforço e reiniciava em `01`.) O roadmap é agrupado em **ciclos** (Ciclo 1 = fundação, Fases 1–8; Ciclo 2 = domínio pet shop, Fase 9 em diante), mas o ciclo é só agrupamento de leitura no `docs/todo.md`: a fase seguinte à 9 é a 10, não "Ciclo 2 fase 2". O `<n>` do nome da branch depende disso — dois "fase-1" em ciclos diferentes tornariam o histórico ambíguo.
 
 ## ⚠️ REGRA — Commits: Conventional Commits em inglês, escopo obrigatório, NUNCA assinados
 
@@ -126,18 +126,18 @@ no README do pacote; o racional em `apps/api/docs/adr/0198-contrato-consumido-do
 
 ## TODO, roadmap e o pipeline de trabalho
 
-O trabalho em execução vive em **`.scratch/fase-<n>-<slug>/`** (na raiz, único para o monorepo): **pasta = esforço**, nomeada pelo número global da fase sem zero à esquerda, com a `spec.md` e uma **issue por arquivo** em `issues/NN-<slug>.md`. Não existe pasta sem número — trabalho que não é de nenhuma fase é branch solta, backlog ou issue num esforço aberto; o `docs:check` reprova pasta fora do padrão (`docs/adr/0002-tracker-folders-are-phases.md`). O **`docs/todo.md` é o índice das fases** — estado, um ponteiro por esforço da fase aberta, e o resumo destilado de cada esforço fechado. Consulte o índice para saber onde está o trabalho; consulte as issues para saber o que fazer.
+O trabalho em execução vive no **GitHub Issues** de `rafaelmaia23/pet-oasis` (um tracker para o monorepo): **esforço = issue de spec**, com o número global da fase no título, e uma **sub-issue** por fatia, com os bloqueios como dependências nativas. Trabalho que não é de nenhuma fase é branch solta, backlog ou issue num esforço aberto (`docs/adr/0002-tracker-folders-are-phases.md`). O **`docs/todo.md` é o índice das fases** — estado, um ponteiro por esforço da fase aberta, e o resumo destilado de cada esforço fechado. Consulte o índice para saber onde está o trabalho; consulte as issues para saber o que fazer.
 
-**Todo esforço, daqui em diante, nasce e corre pelo pipeline das skills:** `grill-with-docs` (a grelha fecha as decisões, uma rodada por vez) → `to-spec` (a `spec.md`) → `to-tickets` (as issues, uma fatia vertical cada) → `implement` (teste primeiro, uma feat-branch por issue, `code-review` no fim). O `.scratch/` da raiz é o tracker de todos eles.
+**Todo esforço, daqui em diante, nasce e corre pelo pipeline das skills:** `grill-with-docs` (a grelha fecha as decisões, uma rodada por vez) → `to-spec` (a issue de spec) → `to-tickets` (as sub-issues, uma fatia vertical cada) → `implement` (teste primeiro, uma feat-branch por issue, `code-review` no fim). O GitHub Issues é o tracker de todos eles.
 
-**Forma de registro:** a fase **aberta** ocupa poucas linhas no `docs/todo.md`, com um ponteiro por esforço — o passo-a-passo vive nas issues, não ali. O esforço **fechado** é destilado num resumo de poucos bullets, no fecho do **próprio** esforço, e a fase fecha quando o último deles fecha. Essa destilação faz parte do trabalho de fecho: o *porquê* e os gotchas viram **ADR** (no app dono da decisão, ou na raiz quando é de sistema) **antes** de a fase fechar — decisão sem dono permanente não fecha. A spec **não é apagada**: ganha a linha `Status: fechada em <data> — porquê promovido a <caminhos>`, que o `pnpm docs:check` verifica. O molde das duas formas está em `docs/guides/todo-phases.md`.
+**Forma de registro:** a fase **aberta** ocupa poucas linhas no `docs/todo.md`, com um ponteiro por esforço — o passo-a-passo vive nas issues, não ali. O esforço **fechado** é destilado num resumo de poucos bullets, no fecho do **próprio** esforço, e a fase fecha quando o último deles fecha. Essa destilação faz parte do trabalho de fecho: o *porquê* e os gotchas viram **ADR** (no app dono da decisão, ou na raiz quando é de sistema) **antes** de a fase fechar — decisão sem dono permanente não fecha. A issue de spec é fechada com o comentário `fechada em <data> — porquê promovido a <caminhos>` — o `pnpm docs:check` não lê o GitHub, então conferir que os caminhos existem é parte do fecho. O molde das duas formas está em `docs/guides/todo-phases.md`.
 
 **Onde mora cada tipo de documento:**
-- `.scratch/` é o **tracker versionado** (spec + issues). Spec e issue são arquivos fixos, com endereço estável — **podem ser citados** de um ADR, de um `CLAUDE.md` ou de um comentário de `src/` (a regra antiga "permanente não cita o tracker" caiu na Fase 11; o porquê está em `docs/adr/0001-domain-docs-follow-the-skill.md`). O `docs:check` prova que o caminho citado existe.
+- O **GitHub Issues** é o tracker (spec + issues). Spec e issue têm endereço estável — **podem ser citadas** pelo número (`#6`) de um ADR, de um `CLAUDE.md` ou de um comentário de `src/` (a regra antiga "permanente não cita o tracker" caiu na Fase 11; o porquê está em `docs/adr/0001-domain-docs-follow-the-skill.md`). O `.scratch/` é arquivo histórico, também citável, e o `docs:check` prova que o caminho citado dele existe.
 - `docs/` da raiz é a memória permanente do **sistema**: `adr/` (decisões de sistema, `NNNN-slug.md`), `todo.md`, `reference/backlog.md`, `guides/`, `agents/`. O mapa está em `docs/README.md`.
 - `docs/` de cada app é a memória permanente **daquele app**: `adr/` (numeração própria, índice em `adr/README.md`), `reference/`, `guides/`.
 - **Guia que atravessa apps fica na raiz; o recorte de um app fica no app.** O deploy é o caso vivo: `docs/guides/deploy.md` descreve o stack (host, redes, proxy hosts, `prod:up`), e `apps/<app>/docs/guides/deploy.md` descreve o deploy **só daquele app** (`pnpm prod:up <app>`, as variáveis dele, o que quebra só nele). Nenhum dos três repete o outro — cada um aponta.
-- **Vocabulário** vive em `CONTEXT.md` por app (glossário puro, sem racional), e o `CONTEXT-MAP.md` da raiz lista os contextos — formato da skill `domain-modeling`, sem adaptação.
+- **Vocabulário** vive em `GLOSSARY.md` por app (glossário puro, sem racional), e o `GLOSSARY-MAP.md` da raiz lista os contextos — formato da skill `domain-modeling`, sem adaptação.
 
 ## ⚠️ REGRA — Como ler o contexto: pelo mapa e pelo índice, nunca inteiro
 
@@ -145,9 +145,9 @@ O *porquê* de cada decisão do projeto vive em **ADRs**, um arquivo por decisã
 um **índice** com uma linha por decisão, agrupada por tema: `docs/adr/README.md` na raiz para o
 que é de sistema, `apps/<app>/docs/adr/README.md` para o que é de um app. O protocolo é:
 
-1. **`CONTEXT-MAP.md`** na raiz — em que contexto (app) o assunto vive.
-2. **`CONTEXT.md` do app** — o que cada termo significa (glossário puro; o da API é
-   `apps/api/CONTEXT.md`).
+1. **`GLOSSARY-MAP.md`** na raiz — em que contexto (app) o assunto vive.
+2. **`GLOSSARY.md` do app** — o que cada termo significa (glossário puro; o da API é
+   `apps/api/GLOSSARY.md`).
 3. **O índice de ADRs do dono** — `apps/<app>/docs/adr/README.md`, ou `docs/adr/README.md` da
    raiz quando o assunto atravessa apps (o monorepo, o contrato, a infra, o modo de trabalho).
    Ache a linha da decisão.
@@ -164,7 +164,7 @@ linha correspondente **no índice do dono** — os dois juntos, senão a decisã
 Decisão que vale para o sistema inteiro (o monorepo e o tooling, a fronteira entre apps, o que é
 contrato, a infra do sistema, o fluxo de trabalho) vai em `docs/adr/` da raiz, com a linha em
 `docs/adr/README.md`. Decisão revertida é **reescrita** narrando a reversão, nunca duplicada
-como decisão + errata. Termo novo vai para o `CONTEXT.md` do app — e só o termo: o ADR explica
+como decisão + errata. Termo novo vai para o `GLOSSARY.md` do app — e só o termo: o ADR explica
 *por quê*, o glossário diz *o que é*.
 
 Depois de mexer em doc, rode **`pnpm docs:check`** na raiz: ele prova que todo caminho e toda
@@ -172,13 +172,13 @@ Depois de mexer em doc, rode **`pnpm docs:check`** na raiz: ele prova que todo c
 
 ## ⚠️ REGRA — Anotação de pendência vai no LOCAL DA EXECUÇÃO, nunca para trás
 
-Quando terminar um trabalho e sobrar algo pendente para uma etapa **futura**, a pendência vira **uma issue nova** em `.scratch/fase-<n>-<slug>/issues/` — **nunca** uma nota ao fim da issue que você acabou de fechar. Anotar para trás garante que, ao chegar na etapa futura, ninguém lê a nota e a pendência se perde. Regra prática: antes de escrever "fica para depois", crie o arquivo de issue que vai resolvê-la. Se a pendência não pertence a nenhum esforço planejado, ela vai para `docs/reference/backlog.md`, com o problema que resolve e o tamanho estimado.
+Quando terminar um trabalho e sobrar algo pendente para uma etapa **futura**, a pendência vira **uma issue nova** no GitHub, como sub-issue da spec do esforço — **nunca** um comentário na issue que você acabou de fechar. Anotar para trás garante que, ao chegar na etapa futura, ninguém lê a nota e a pendência se perde. Regra prática: antes de escrever "fica para depois", crie a issue que vai resolvê-la. Se a pendência não pertence a nenhum esforço planejado, ela vai para `docs/reference/backlog.md`, com o problema que resolve e o tamanho estimado.
 
 ## O que o projeto planeja ser
 
 O **Ciclo 1 (fundação) está fechado**: autenticação com refresh rotativo, autorização RBAC com overrides escopados, usuários e perfis, verificação de email e status de usuário, hardening (rate limit, lockout, observabilidade) e o ciclo de vida completo de deleção/reativação.
 
-O **Ciclo 2 abriu o domínio do pet shop**: a **Fase 9 está fechada** — pets (ligados a `Customer`) e catálogo completo (produto/variante, marca, categoria em árvore, tag, busca textual com tolerância a erro de digitação, upload de imagem, vitrine pública com view por feature efetiva), ainda **sem checkout**. A **Fase 10 está fechada** e não trouxe domínio novo: desbloqueou o front web e pagou a dívida de deploy. A **Fase 11 está fechada** e não trouxe domínio: transformou este repo, in-place, no monorepo `pet-oasis` — o porquê do todo em `docs/adr/0005-monorepo-in-place-pnpm-turborepo.md`, o tracker em `.scratch/fase-11-monorepo/`. A **Fase 12 está aberta** com **dois esforços**, nesta ordem: `fase-12-module-depth` (profundidade nos módulos da API e do contrato — o route entry passa a construir o handler, `ERROR_CODES` passa a tipar o erro, e os invariantes que hoje vivem em cópia ganham um dono; a pasta nasce com o planejamento) e `fase-12-web-auth-spine` (a espinha de autenticação do web, com spec e issues herdadas do `pet-oasis-web`, em `.scratch/fase-12-web-auth-spine/`). O primeiro muda o que o segundo consome, e é por isso que ele vem antes. A **Fase 13** é carrinho, pedido e pagamento — o que dá sentido pleno ao soft delete já existente (histórico de venda íntegro) —, ainda não planejada.
+O **Ciclo 2 abriu o domínio do pet shop**: a **Fase 9 está fechada** — pets (ligados a `Customer`) e catálogo completo (produto/variante, marca, categoria em árvore, tag, busca textual com tolerância a erro de digitação, upload de imagem, vitrine pública com view por feature efetiva), ainda **sem checkout**. A **Fase 10 está fechada** e não trouxe domínio novo: desbloqueou o front web e pagou a dívida de deploy. A **Fase 11 está fechada** e não trouxe domínio: transformou este repo, in-place, no monorepo `pet-oasis` — o porquê do todo em `docs/adr/0005-monorepo-in-place-pnpm-turborepo.md`, o tracker em `.scratch/fase-11-monorepo/`. A **Fase 12 está aberta** com **dois esforços**, nesta ordem: `fase-12-module-depth` (profundidade nos módulos da API e do contrato — o route entry passa a construir o handler, `ERROR_CODES` passa a tipar o erro, e os invariantes que hoje vivem em cópia ganham um dono; fechado, arquivado em `.scratch/fase-12-module-depth/`) e `fase-12-web-auth-spine` (a espinha de autenticação do web, com spec e issues herdadas do `pet-oasis-web`, na issue de spec #6 do GitHub). O primeiro muda o que o segundo consome, e é por isso que ele vem antes. A **Fase 13** é carrinho, pedido e pagamento — o que dá sentido pleno ao soft delete já existente (histórico de venda íntegro) —, ainda não planejada.
 
 ---
 
@@ -194,12 +194,12 @@ Fecha um assunto antes de abrir outro (um loop por vez; não introduza tópicos 
 
 ### Issue tracker
 
-Specs e issues vivem em **markdown versionado no próprio repo**, não em tracker externo: `.scratch/fase-<n>-<slug>/spec.md` + `.scratch/fase-<n>-<slug>/issues/NN-<slug>.md`, na raiz do monorepo. O `docs/todo.md` é o índice das fases, e `docs/reference/backlog.md` guarda o levantado e não agendado. Não existe GitHub Issues em uso. Ver `docs/agents/issue-tracker.md`.
+Specs e issues vivem no **GitHub Issues** de `rafaelmaia23/pet-oasis` (via `gh`); PRs externos não são superfície de pedido. O `docs/todo.md` é o índice das fases, `docs/reference/backlog.md` guarda o levantado e não agendado, e `.scratch/` é arquivo histórico. Ver `docs/agents/issue-tracker.md`.
 
 ### Triage labels
 
-Vocabulário canônico dos cinco papéis, sem renomeação (`needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`), gravado como linha `Triagem:` no item. Ver `docs/agents/triage-labels.md`.
+Vocabulário canônico dos cinco papéis, sem renomeação (`needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`), como labels do GitHub. Ver `docs/agents/triage-labels.md`.
 
 ### Domain docs
 
-**Multi-contexto**, no formato da skill sem adaptação: `CONTEXT-MAP.md` na raiz lista um contexto por app e o caminho do `CONTEXT.md` de cada um (glossário puro); toda decisão com explicação é ADR numerado — `docs/adr/` da raiz para o sistema, `apps/<app>/docs/adr/` para o app, com índice em `README.md`. Ver `docs/agents/domain.md`.
+**Multi-contexto**, no formato da skill sem adaptação: `GLOSSARY-MAP.md` na raiz lista um contexto por app e o caminho do `GLOSSARY.md` de cada um (glossário puro); toda decisão com explicação é ADR numerado — `docs/adr/` da raiz para o sistema, `apps/<app>/docs/adr/` para o app, com índice em `README.md`. Ver `docs/agents/domain.md`.

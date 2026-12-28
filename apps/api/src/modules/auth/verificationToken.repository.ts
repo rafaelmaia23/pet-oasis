@@ -7,7 +7,7 @@ import { type AuditDescriptor, record } from "@/lib/auditLog";
 import { prisma } from "@/lib/prisma";
 
 /**
- * **VerificationToken** — o termo do glossário (`apps/api/CONTEXT.md`) escrito
+ * **VerificationToken** — o termo do glossário (`apps/api/GLOSSARY.md`) escrito
  * uma vez só: token opaco, de uso único, guardado só como hash, com um
  * `purpose` e uma expiração (`docs/adr/0069-verificationtoken-generico-purpose.md`).
  *

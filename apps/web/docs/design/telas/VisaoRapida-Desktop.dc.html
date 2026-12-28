@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Visão rápida · desktop</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;family=Outfit:wght@500;600&amp;display=swap">
+<style>
+body{margin:0}
+[data-theme="light"]{--background:#faf8f4;--foreground:#1c1f1d;--card:#ffffff;--primary:#2e6b5a;--primary-foreground:#ffffff;--primary-hover:#33846c;--secondary:#ede8df;--muted-foreground:#616665;--accent:#e6ede9;--highlight:#df6f46;--highlight-foreground:#1c1f1d;--highlight-hover:#f28057;--border:#e3ddd1;--input:#958e80;--ring:#2e6b5a}
+[data-theme="dark"]{--background:#141715;--foreground:#edeae3;--card:#1c201e;--primary:#4fa88b;--primary-foreground:#0e1211;--primary-hover:#66bca0;--secondary:#262b28;--muted-foreground:#919a95;--accent:#2a302c;--highlight:#d08256;--highlight-foreground:#1c1f1d;--highlight-hover:#e39367;--border:#2f3532;--input:#656d68;--ring:#4fa88b}
+.po{box-sizing:border-box;font-family:'Instrument Sans',system-ui,sans-serif;color:var(--foreground)}
+.po *{box-sizing:border-box}
+.po a,.po button,.po input{font-family:inherit}
+.po a:focus-visible,.po button:focus-visible,.po input:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
+.po-eyebrow{display:inline-flex;align-self:flex-start;align-items:center;height:32px;padding:0 14px;border-radius:999px;background:color-mix(in srgb,currentColor 16%,transparent);font-size:14px;line-height:20px;font-weight:500}
+.po-ph{display:flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;background:color-mix(in srgb,currentColor 14%,transparent);font-size:14px;line-height:20px}
+.po-cta{display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 24px;border-radius:12px;font-size:16px;line-height:24px;font-weight:500;text-decoration:none;transition:background 120ms}
+.po-cta-hl{background:var(--highlight);color:var(--highlight-foreground)}
+.po-cta-hl:hover{background:var(--highlight-hover)}
+.po-cta-pri{background:var(--primary);color:var(--primary-foreground)}
+.po-cta-pri:hover{background:var(--primary-hover)}
+.po-cta-ink{background:var(--foreground);color:var(--background)}
+.po-cta-ink:hover{background:var(--primary);color:var(--primary-foreground)}
+.po-dot{display:inline-flex;align-items:center;justify-content:center;height:44px;min-width:20px;padding:0 6px;border:0;background:transparent;color:inherit;cursor:pointer}
+.po-ctrl{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:1px solid currentColor;border-radius:999px;background:transparent;color:inherit;cursor:pointer;transition:background 120ms}
+.po-ctrl:hover{background:color-mix(in srgb,currentColor 16%,transparent)}
+.po-ctrl:disabled{opacity:.4;cursor:default;background:transparent}
+.po-card{background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.po-disc{position:absolute;top:12px;left:12px;display:inline-flex;align-items:center;height:28px;padding:0 10px;border-radius:999px;background:var(--highlight);color:var(--highlight-foreground);font-size:14px;line-height:20px;font-weight:600}
+.po-fav{position:absolute;top:8px;right:8px;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:0;border-radius:999px;background:var(--card);color:var(--foreground);cursor:pointer;transition:background 120ms}
+.po-fav:hover{background:var(--accent)}
+.po-add{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;height:44px;margin-top:16px;border:0;border-radius:12px;background:var(--primary);color:var(--primary-foreground);font-size:14px;line-height:20px;font-weight:500;cursor:pointer;transition:background 120ms}
+.po-add:hover{background:var(--primary-hover)}
+.po-textlink{display:inline-flex;align-items:center;height:44px;margin-right:8px;color:var(--primary);font-size:16px;line-height:24px;font-weight:500;text-decoration:none}
+.po-textlink:hover{text-decoration:underline}
+.po-cat{display:flex;flex-direction:column;justify-content:space-between;padding:16px;border:1px solid transparent;border-radius:12px;color:var(--foreground);text-decoration:none;transition:border-color 120ms}
+.po-cat:hover{border-color:var(--primary)}
+.po-cat-ic{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:999px;background:var(--card);color:var(--primary)}
+.po-cat-name{font-family:'Outfit',system-ui,sans-serif;font-weight:600;font-size:18px;line-height:24px}
+.po-cat-go{display:inline-flex;align-items:center;gap:4px;font-size:14px;line-height:20px;font-weight:500}
+.po-bg-a{background:var(--accent)}
+.po-bg-s{background:var(--secondary)}
+.po-bg-c{background:color-mix(in srgb,var(--highlight) 24%,var(--background))}
+.po-chip{display:inline-flex;align-items:center;height:44px;padding:0 18px;border:1px solid var(--input);border-radius:999px;background:transparent;color:var(--foreground);font-size:14px;line-height:20px;font-weight:500;cursor:pointer;transition:background 120ms}
+.po-chip:hover{background:var(--accent)}
+.po-chip-on{background:var(--primary);border-color:var(--primary);color:var(--primary-foreground)}
+.po-chip-on:hover{background:var(--primary-hover)}
+.po-pet-cta{display:flex;align-items:center;justify-content:center;height:44px;margin-top:16px;border:1px solid var(--input);border-radius:12px;color:var(--foreground);font-size:14px;line-height:20px;font-weight:500;text-decoration:none;transition:background 120ms}
+.po-pet-cta:hover{background:var(--accent)}
+.po-flink{display:flex;align-items:center;min-height:44px;color:var(--foreground);font-size:14px;line-height:20px;text-decoration:none}
+.po-flink:hover{text-decoration:underline}
+.po-soc{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid var(--input);border-radius:999px;color:var(--foreground);text-decoration:none;transition:background 120ms}
+.po-soc:hover{background:var(--accent)}
+.po-ibtn{position:relative;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:0;border-radius:12px;background:transparent;color:var(--foreground);cursor:pointer;text-decoration:none;transition:background 120ms}
+.po-ibtn:hover{background:var(--accent)}
+.po-search{position:relative;display:block;flex:1;min-width:0;margin:0}
+.po-search input{width:100%;height:44px;padding:0 14px 0 44px;border:1px solid var(--input);border-radius:12px;background:var(--card);color:var(--foreground);font-size:16px;line-height:24px}
+.po-search input::placeholder{color:var(--muted-foreground);opacity:1}
+.po-search svg{position:absolute;left:14px;top:12px;color:var(--muted-foreground);pointer-events:none}
+.po-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.po-link{display:inline-flex;align-items:center;height:44px;padding:0 16px;border-radius:12px;color:var(--foreground);text-decoration:none;font-size:16px;line-height:24px;font-weight:500;transition:background 120ms}
+.po-link:hover{background:var(--accent)}
+.po-promo{display:inline-flex;align-items:center;height:44px;padding:0 20px;border-radius:999px;background:var(--highlight);color:var(--highlight-foreground);text-decoration:none;font-size:16px;line-height:24px;font-weight:600;transition:background 120ms}
+.po-promo:hover{background:var(--highlight-hover)}
+.po-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 16px;border-radius:12px;border:1px solid transparent;font-size:14px;line-height:20px;font-weight:500;text-decoration:none;cursor:pointer;transition:background 120ms}
+.po-btn-ghost{background:transparent;color:var(--foreground)}
+.po-btn-ghost:hover{background:var(--accent)}
+.po-btn-primary{background:var(--primary);color:var(--primary-foreground)}
+.po-btn-primary:hover{background:var(--primary-hover)}
+.po-count{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:var(--highlight);color:var(--highlight-foreground);font-size:12px;line-height:20px;font-weight:600}
+</style>
+</helmet>
+
+<div class="po" data-theme="{{theme}}" style="width: 1280px; height: 880px; position: relative; background: var(--background); overflow: hidden;">
+  <header style="height: 146px; border-bottom: 1px solid var(--border); display: flex; flex-direction: column;">
+    <div style="height: 88px; display: flex; align-items: center; gap: 16px; padding: 0 40px;">
+      <a href="#" aria-label="Pet Oasis — página inicial" style="display: inline-flex; align-items: center; flex-shrink: 0; border-radius: 8px; color: var(--foreground); text-decoration: none;">
+        <sc-if value="{{isLight}}" hint-placeholder-val="{{true}}"><img src="/_blob/bb56abdbc0f3232af6c7845a562517da" alt="Pet Oasis" style="display: block; height: 52px; width: auto;"></sc-if>
+        <sc-if value="{{isDark}}" hint-placeholder-val="{{false}}"><span style="display: inline-flex; align-items: center; gap: 12px;"><img src="/_blob/f164b86734aa086b8a31cf297a4588ed" alt="" style="display: block; height: 48px; width: auto;"><span style="font-family: 'Outfit', system-ui, sans-serif; font-weight: 600; font-size: 28px; line-height: 36px;">Pet Oasis</span></span></sc-if>
+      </a>
+      <div style="flex-grow: 1; display: flex; justify-content: center; padding: 0 32px;">
+        <form class="po-search" role="search" onsubmit="return false" style="max-width: 600px;">
+          <label class="po-sr" for="qv-desktop">Buscar no Pet Oasis</label>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          <input id="qv-desktop" type="search" placeholder="Buscar produtos">
+        </form>
+      </div>
+      <div style="display: flex; align-items: center; gap: 8px; flex-shrink: 0;">
+        <a class="po-ibtn" href="#" aria-label="Favoritos">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>
+        </a>
+        <a class="po-btn po-btn-ghost" href="#">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+          <span>Entrar</span>
+        </a>
+        <a class="po-btn po-btn-primary" href="#" aria-label="Carrinho, 2 itens">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11h10.2L20 8H6.2"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/></svg>
+          <span>Carrinho</span>
+          <span class="po-count" aria-hidden="true">2</span>
+        </a>
+      </div>
+    </div>
+    <nav aria-label="Principal" style="height: 57px; border-top: 1px solid var(--border); display: flex; align-items: center; padding: 0 40px 0 24px;">
+      <ul style="margin: 0; padding: 0; list-style: none; display: flex; align-items: center; gap: 4px; width: 100%;">
+        <li><a class="po-link" href="#">Produtos</a></li>
+        <li><a class="po-link" href="#">Cães</a></li>
+        <li><a class="po-link" href="#">Gatos</a></li>
+        <li style="margin-left: auto;"><a class="po-promo" href="#">Promoções</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main style="padding: 0 40px;">
+    <h1 style="margin: 32px 0 0; font-family: 'Outfit', system-ui, sans-serif; font-weight: 600; font-size: 40px; line-height: 48px;">Produtos</h1>
+    <ul style="margin: 32px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px;"><li style="display: flex;"><article class="po-card" style="flex: 1;">
+        <div style="position: relative; height: 200px; background: var(--secondary); color: var(--muted-foreground); display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 14px;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="M21 16l-5-5-8 8"/></svg><span>Foto do produto</span><span class="po-disc">-17%</span>
+          <span style="position: absolute; left: 12px; right: 12px; bottom: 12px; display: flex; align-items: center; justify-content: center; gap: 8px; height: 44px; border-radius: 12px; background: var(--card); color: var(--foreground); font-size: 14px; font-weight: 600; box-shadow: 0 2px 8px rgba(0,0,0,.12);"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Visão rápida</span></div>
+        <div style="padding: 16px;"><span style="font-size: 14px; line-height: 20px; color: var(--muted-foreground);">Golden</span>
+          <h3 style="margin: 4px 0 0; font-size: 16px; line-height: 24px; font-weight: 500;">Ração Golden Fórmula Cães Adultos Frango e Arroz</h3>
+          <div style="margin-top: 8px; display: flex; align-items: baseline; gap: 8px;"><span style="font-family: 'Outfit', system-ui, sans-serif; font-weight: 600; font-size: 20px; line-height: 28px;">R$ 189,90</span><span style="font-size: 14px; color: var(--muted-foreground); text-decoration: line-through;">R$ 229,90</span></div></div></article></li><li style="display: flex;"><article class="po-card" style="flex: 1;">
+        <div style="position: relative; height: 200px; background: var(--secondary); color: var(--muted-foreground); display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 14px;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="M21 16l-5-5-8 8"/></svg><span>Foto do produto</span>
+          </div>
+        <div style="padding: 16px;"><span style="font-size: 14px; line-height: 20px; color: var(--muted-foreground);">Golden</span>
+          <h3 style="margin: 4px 0 0; font-size: 16px; line-height: 24px; font-weight: 500;">Ração Golden Fórmula Gatos Adultos Salmão</h3>
+          <div style="margin-top: 8px; display: flex; align-items: baseline; gap: 8px;"><span style="font-family: 'Outfit', system-ui, sans-serif; font-weight: 600; font-size: 20px; line-height: 28px;">R$ 159,90</span></div></div></article></li><li style="display: flex;"><article class="po-card" style="flex: 1;">
+        <div style="position: relative; height: 200px; background: var(--secondary); color: var(--muted-foreground); display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 14px;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="M21 16l-5-5-8 8"/></svg><span>Foto do produto</span>
+          </div>
+        <div style="padding: 16px;"><span style="font-size: 14px; line-height: 20px; color: var(--muted-foreground);">Whiskas</span>
+          <h3 style="margin: 4px 0 0; font-size: 16px; line-height: 24px; font-weight: 500;">Ração Whiskas Gatos Adultos Carne</h3>
+          <div style="margin-top: 8px; display: flex; align-items: baseline; gap: 8px;"><span style="font-family: 'Outfit', system-ui, sans-serif; font-weight: 600; font-size: 20px; line-height: 28px;">R$ 69,90</span></div></div></article></li><li style="display: flex;"><article class="po-card" style="flex: 1;">
+        <div style="position: relative; height: 200px; background: var(--secondary); color: var(--muted-foreground); display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 14px;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="M21 16l-5-5-8 8"/></svg><span>Foto do produto</span><span class="po-disc">-20%</span>
+          </div>
+        <div style="padding: 16px;"><span style="font-size: 14px; line-height: 20px; color: var(--muted-foreground);">Pedigree</span>
+          <h3 style="margin: 4px 0 0; font-size: 16px; line-height: 24px; font-weight: 500;">Pedigree Dentastix Cães Adultos</h3>
+          <div style="margin-top: 8px; display: flex; align-items: baseline; gap: 8px;"><span style="font-family: 'Outfit', system-ui, sans-serif; font-weight: 600; font-size: 20px; line-height: 28px;">R$ 31,90</span><span style="font-size: 14px; color: var(--muted-foreground); text-decoration: line-through;">R$ 39,90</span></div></div></article></li></ul>
+  </main>
+  <div aria-hidden="true" style="position: absolute; inset: 0; background: rgba(20, 23, 21, 0.56);"></div>
+
+  <div role="dialog" aria-modal="true" aria-label="Visão rápida: {{name}}" style="position: absolute; left: 160px; top: 140px; width: 960px; border-radius: 16px; background: var(--card); border: 1px solid var(--border); box-shadow: 0 24px 64px rgba(0,0,0,.28); padding: 32px; display: grid; grid-template-columns: 400px minmax(0, 1fr); gap: 40px;">
+    <button type="button" aria-label="Fechar visão rápida" style="position: absolute; right: 12px; top: 12px; width: 44px; height: 44px; border: 0; border-radius: 12px; background: transparent; color: var(--foreground); display: inline-flex; align-items: center; justify-content: center; cursor: pointer;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div>
+      
+<div>
+  <div style="position: relative; height: 400px; border-radius: 12px; background: var(--secondary); color: var(--muted-foreground); display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 14px; line-height: 20px; overflow: hidden;">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="M21 16l-5-5-8 8"/></svg><span>{{imgLabel}}</span>
+    <sc-if value="{{hasDiscount}}" hint-placeholder-val="{{true}}"><span class="po-disc">{{discount}}</span></sc-if>
+  </div>
+  <ul style="margin: 12px 0 0; padding: 0; list-style: none; display: flex; gap: 8px;">
+    <sc-for list="{{thumbs}}" as="t" hint-placeholder-count="4"><li><button type="button" aria-label="{{t.aria}}" aria-pressed="{{t.pressed}}" onClick="{{t.pick}}" style="width: 64px; height: 64px; padding: 0; border-radius: 12px; border: 2px solid {{t.bd}}; background: var(--secondary); color: var(--muted-foreground); display: inline-flex; align-items: center; justify-content: center; cursor: pointer;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="M21 16l-5-5-8 8"/></svg></button></li></sc-for>
+  </ul>
+</div>
+    </div>
+    <div style="padding-top: 8px;">
+      
+<div style="display: flex; flex-direction: column;">
+  <a class="po-flink" href="#" style="font-size: 14px; line-height: 20px; color: var(--primary); font-weight: 500;">{{brand}}</a>
+  <h2 style="margin: 4px 0 0; font-family: 'Outfit', system-ui, sans-serif; font-weight: 600; font-size: 24px; line-height: 32px;">{{name}}</h2>
+  <div style="margin-top: 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px;">
+    <span style="display: inline-flex; align-items: center; height: 28px; padding: 0 12px; border-radius: 999px; background: var(--accent); color: var(--foreground); font-size: 14px; line-height: 20px; font-weight: 500;">Para cães</span>
+    <a class="po-chip" href="#" style="text-decoration: none; height: 28px; min-height: 28px; padding: 0 12px; font-size: 14px;">Natural</a>
+    <a class="po-chip" href="#" style="text-decoration: none; height: 28px; min-height: 28px; padding: 0 12px; font-size: 14px;">Sem corante</a>
+  </div>
+  <div style="margin-top: 20px; display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; font-variant-numeric: tabular-nums;">
+    <span style="font-family: 'Outfit', system-ui, sans-serif; font-weight: 600; font-size: 32px; line-height: 40px;">{{price}}</span>
+    <sc-if value="{{hasDiscount}}" hint-placeholder-val="{{true}}"><span style="font-size: 16px; line-height: 24px; color: var(--muted-foreground); text-decoration: line-through;">{{oldPrice}}</span></sc-if>
+    <sc-if value="{{hasDiscount}}" hint-placeholder-val="{{true}}"><span style="display: inline-flex; align-items: center; height: 24px; padding: 0 8px; border-radius: 8px; background: var(--highlight); color: #fff; font-size: 14px; line-height: 20px; font-weight: 600;">{{discount}}</span></sc-if>
+  </div>
+  <p style="margin: 4px 0 0; font-size: 14px; line-height: 20px; color: var(--muted-foreground);">Preço da embalagem de {{label}}</p>
+  <h3 style="margin: 20px 0 8px; font-size: 14px; line-height: 20px; font-weight: 600;">Embalagem</h3>
+  <div role="group" aria-label="Embalagem" style="display: flex; flex-wrap: wrap; gap: 8px;">
+    <sc-for list="{{variants}}" as="c" hint-placeholder-count="4"><button class="{{c.cls}}" type="button" aria-pressed="{{c.pressed}}" onClick="{{c.pick}}" style="opacity: {{c.op}};">{{c.label}}</button></sc-for>
+  </div>
+  <p style="margin: 12px 0 0; display: flex; align-items: center; gap: 8px; font-size: 14px; line-height: 20px; font-weight: 500; color: {{stockColor}};">
+    <span style="width: 8px; height: 8px; border-radius: 50%; background: {{stockColor}};"></span><span>{{stockText}}</span>
+  </p>
+  <div style="margin-top: 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px;">
+    <div role="group" aria-label="Quantidade" style="display: inline-flex; align-items: center; height: 48px; border: 1px solid var(--input); border-radius: 12px; background: var(--card);">
+      <button type="button" aria-label="Diminuir quantidade" onClick="{{dec}}" style="width: 44px; height: 44px; border: 0; background: transparent; color: var(--foreground); display: inline-flex; align-items: center; justify-content: center; cursor: pointer;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+      <span aria-live="polite" style="min-width: 28px; text-align: center; font-size: 16px; line-height: 24px; font-weight: 600; font-variant-numeric: tabular-nums;">{{qty}}</span>
+      <button type="button" aria-label="Aumentar quantidade" onClick="{{inc}}" style="width: 44px; height: 44px; border: 0; background: transparent; color: var(--foreground); display: inline-flex; align-items: center; justify-content: center; cursor: pointer;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+    </div>
+    <sc-if value="{{inStock}}" hint-placeholder-val="{{true}}"><button class="po-cta po-cta-pri" type="button" style="flex: 1; min-width: 160px; height: 48px; justify-content: center; border: 0; cursor: pointer;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11h10.2L20 8H6.2"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/></svg><span>Adicionar ao carrinho</span></button></sc-if>
+    <sc-if value="{{outOfStock}}" hint-placeholder-val="{{false}}"><button class="po-cta po-cta-ink" type="button" style="flex: 1; min-width: 160px; height: 48px; justify-content: center; cursor: pointer;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 17V11a6 6 0 0 1 12 0v6l2 2H4z"/><path d="M10 21h4"/></svg><span>Avisar quando chegar</span></button></sc-if>
+    <button class="po-ibtn" type="button" aria-label="Favoritar produto" style="width: 48px; height: 48px; border: 1px solid var(--input); border-radius: 12px;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button>
+  </div>
+</div>
+      <a href="#" class="po-textlink" style="margin-top: 20px; display: inline-flex; align-items: center; gap: 4px; min-height: 44px; font-size: 14px; font-weight: 600; color: var(--primary); text-decoration: none;">Ver detalhes completos<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":1280,"height":880}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const t = this.props.theme === 'dark' ? 'dark' : 'light';
+    const st = this.state;
+    const vi = st.v === undefined ? 2 : st.v, qty = st.q || 1, im = st.im || 0;
+    const V = [
+      { label: '1 kg', cents: 2490, old: 'R$ 29,90', discount: '-17%', stock: 40, sku: 'GLD-CA-1KG' },
+      { label: '3 kg', cents: 6990, old: '', discount: '', stock: 4, sku: 'GLD-CA-3KG' },
+      { label: '10,1 kg', cents: 18990, old: 'R$ 229,90', discount: '-17%', stock: 22, sku: 'GLD-CA-10KG' },
+      { label: '15 kg', cents: 25990, old: '', discount: '', stock: 0, sku: 'GLD-CA-15KG' }
+    ];
+    const s = V[vi];
+    const money = (c) => 'R$ ' + (c / 100).toFixed(2).replace('.', ',');
+    const ok = s.stock > 0;
+    const low = ok && s.stock <= 5;
+    const rel = [
+      { name: 'Ração Golden Fórmula Gatos Adultos Salmão', brand: 'Golden', price: 'R$ 159,90', oldPrice: '', discount: '', hasDiscount: false },
+      { name: 'Ração Whiskas Gatos Adultos Carne', brand: 'Whiskas', price: 'R$ 69,90', oldPrice: '', discount: '', hasDiscount: false },
+      { name: 'Pedigree Dentastix Cães Adultos', brand: 'Pedigree', price: 'R$ 31,90', oldPrice: 'R$ 39,90', discount: '-20%', hasDiscount: true },
+      { name: 'Sachê Whiskas Gatos Adultos Carne ao Molho', brand: 'Whiskas', price: 'R$ 2,90', oldPrice: '', discount: '', hasDiscount: false }
+    ];
+    return {
+      theme: t,
+      isLight: t === 'light',
+      isDark: t === 'dark',
+      brand: 'Golden',
+      name: 'Ração Golden Fórmula Cães Adultos Frango e Arroz',
+      label: s.label,
+      sku: s.sku,
+      price: money(s.cents),
+      oldPrice: s.old,
+      discount: s.discount,
+      hasDiscount: !!s.old,
+      inStock: ok,
+      outOfStock: !ok,
+      stockText: !ok ? 'Esgotado nesta embalagem' : low ? 'Restam só ' + s.stock + ' unidades' : 'Em estoque',
+      stockColor: !ok ? 'var(--muted-foreground)' : low ? 'var(--highlight)' : 'var(--primary)',
+      variants: V.map((v, i) => ({ label: v.label + (v.stock > 0 ? '' : ' · esgotado'), cls: i === vi ? 'po-chip po-chip-on' : 'po-chip', pressed: i === vi ? 'true' : 'false', op: v.stock > 0 ? '1' : '0.6', pick: () => this.setState({ v: i, q: 1 }) })),
+      qty: qty,
+      dec: () => this.setState({ q: Math.max(1, qty - 1) }),
+      inc: () => this.setState({ q: Math.min(s.stock || 1, qty + 1) }),
+      imgLabel: 'Foto ' + (im + 1) + ' de 4',
+      thumbs: [0, 1, 2, 3].map((i) => ({ aria: 'Ver foto ' + (i + 1), pressed: i === im ? 'true' : 'false', bd: i === im ? 'var(--primary)' : 'transparent', pick: () => this.setState({ im: i }) })),
+      related: rel,
+      footerCols: [
+        { title: 'Loja', links: [{ label: 'Produtos' }, { label: 'Cães' }, { label: 'Gatos' }, { label: 'Promoções' }] },
+        { title: 'Ajuda', links: [{ label: 'Perguntas frequentes' }, { label: 'Entrega e trocas' }, { label: 'Política de privacidade' }, { label: 'Termos de uso' }] }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

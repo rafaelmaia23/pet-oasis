@@ -1,6 +1,12 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // Preview de branch servido pelo Hermes (ADR-021/024 do forge): o dev server
+  // publica em *.preview.maiahub.com.br. O `next dev` trata origem que não é
+  // localhost como cross-origin e bloqueia /_next/* e o HMR sem esta linha
+  // (build/start de produção não usa esta chave).
+  allowedDevOrigins: ["*.preview.maiahub.com.br"],
+
   // Bundle autocontido em .next/standalone: a imagem de produção copia só ele e
   // os estáticos, sem node_modules inteiro. Ver Dockerfile.
   output: "standalone",
